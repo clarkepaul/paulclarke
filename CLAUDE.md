@@ -53,7 +53,7 @@ Guidance for Claude when working on paulclarke.nz, Paul Clarke's portfolio, rés
 ## The CV
 
 - The printed CV is two A4 pages; Paul chose this over cutting Experience detail to fit one. After changing the Résumé page or `resume.css`, run `npm run cv`, check that it stays at two pages and that the break falls between roles or sub-roles (the print styles keep roles, sub-roles and points whole), and commit the PDF with the change.
-- The Résumé opens with Paul's profile and lists Strengths in the sidebar, rather than a second set of focus areas. The About page's "What I do" section groups his capabilities under the site's four focus areas plus Design leadership.
+- The Résumé opens with Paul's profile and lists Strengths in the sidebar, rather than a second set of focus areas. Its Case studies section is one sentence linking each focus area's filter on the Work page, so it does not grow with every new case study. The About page's "What I do" section groups his capabilities under the site's four focus areas plus Design leadership.
 - Keep a phone number off the public site.
 
 ## Open items
