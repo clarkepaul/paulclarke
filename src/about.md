@@ -2,6 +2,7 @@
 layout: layouts/page.njk
 permalink: /about.html
 navKey: about
+wide: true
 title: About — Paul Clarke
 description: Fifteen years leading design teams at Silverstripe and Totara, and life outside work.
 ---
