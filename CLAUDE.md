@@ -26,7 +26,7 @@ Guidance for Claude when working on paulclarke.nz, Paul Clarke's portfolio, rés
 
 ## Design decisions already made
 
-- Fonts: DM Sans for body text, Fraunces for headings and card titles, DM Mono for section labels. Urbanist was tried and rejected because body text read too small and light.
+- Fonts: Inter for body text and headings (headings at weight 600 with slight negative tracking, set by `--weight-heading` and `--tracking-heading`), DM Mono for section labels. Paul moved to Inter because it is tried and tested; DM Sans read well small but not as headings, and the Fraunces serif headings did not convince him. Urbanist was rejected earlier because body text read too small and light. The Résumé and CV keep their own fonts (Literata and Public Sans).
 - Colour, type, space and layout are design tokens at the top of `src/css/site.css`. Dark mode values sit in two matching blocks (system setting and the header toggle); keep them in step. Printing always uses light colours.
 - Accessibility target is WCAG 2.2 AA: check text contrast, keep visible focus styles, use real headings, lists and tables, and give decorative SVG `aria-hidden`.
 - Content columns are centred: 8 of 12 columns from tablet up, and a narrower reading measure (`--measure`) for prose pages and case studies. The homepage hero heading is deliberately left aligned to the hero grid, not the centred column.
