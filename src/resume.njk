@@ -100,11 +100,11 @@ extraStylesheet: /css/resume.css
 
 				<section>
 					<h2>Case studies</h2>
-					<ul>
-						{%- for study in collections.caseStudies %}
-						<li><a href="{{ site.url }}{{ study.url }}">{{ study.data.heading }}</a></li>
-						{%- endfor %}
-					</ul>
+					{#- One line that links each focus area, so the CV does not grow with every new case study. #}
+					<p>Examples of my
+						{%- for area in focusAreas %}
+						{%- if loop.last %} and{% elif not loop.first %},{% endif %} <a href="{{ site.url }}/work.html?focus={{ area.key }}">{{ area.label | lower }}</a>
+						{%- endfor %} work at <a href="{{ site.url }}/work.html">paulclarke.nz/work</a>.</p>
 				</section>
 
 				<section>

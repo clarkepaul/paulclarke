@@ -18,7 +18,7 @@ I also worked on the agency side of the business, mostly for public sector clien
 
 I started out designing magazines, branding and marketing material, then moved into websites and digital products, including building their front ends. That range still shapes how I work: I care about the craft at every level, from type and layout to the code that ships it.
 
-I have also spent many years working in hospitality, and turned my hand to a wide range of other jobs: cabinet making and many other trades, snowboard instructing, and building snowboard and ski parks. What they had in common was creating experiences for people, whether that meant looking after guests, teaching someone to ride or shaping a park for the season. I still bring that to design: I think about the whole experience people have, not only what is on the screen.
+I have also spent many years working in hospitality, and turned my hand to a wide range of other jobs: cabinet making and many other trades, snowboard instructing, and building snowboard and ski parks. What they had in common was creating experiences for people, whether that meant looking after guests, teaching someone a new skill or building a park for people to ride. Every one of them also meant learning something new myself. I still bring that to design: I think about the whole experience people have, not only what is on the screen.
 
 {# "What I do" sits in a full-width band (.band in site.css) to break up the page.
     Areas follow the order and icons in _data/focusAreas.json. #}
@@ -86,6 +86,6 @@ I build design capability: leading and supporting teams in their day-to-day work
 
 I love a hands-on creative project. I am fitting out a bus as a motorhome for our family, and we share the build and our travels on [dustyandthesardines.nz](https://dustyandthesardines.nz). The bus and my motorbike are about the same age as me, so you could say I have a thing for retro things.
 
-I spend as much time on the water as I can, surfing, kitesurfing or paddleboarding, after nine years following winter seasons to snowboard, mostly in the Austrian Alps. Most of my spare time now goes to family life with my kids, my wife and the dog. Creating experiences does not stop at work: I put the same energy into making them for the kids, whether that is at home or exploring New Zealand each summer.
+I spend as much time on the water as I can, kitesurfing or paddleboarding, after nine years following winter seasons to snowboard, mostly in the Austrian Alps. Most of my spare time now goes to family life with my kids, my wife and the dog. Creating experiences does not stop at work: I put the same energy into making them for the kids, whether that is at home or exploring New Zealand each summer.
 
 {% include "partials/cta.njk" %}

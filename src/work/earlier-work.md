@@ -22,6 +22,7 @@ Alongside product design, my work has ranged from brand creation and print to we
 - Gisborne District Council
 - Royal New Zealand College of General Practitioners
 - Health Quality & Safety Commission
+- Plunket
 - Victims Information
 - Electricity Authority
 - Ako Panuku, for the Ministry of Education
@@ -29,6 +30,7 @@ Alongside product design, my work has ranged from brand creation and print to we
 
 ## Private sector
 
+- Westpac
 - JBSL
 - Momentum sub-sites: Venator and RPM
 

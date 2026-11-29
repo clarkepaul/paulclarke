@@ -53,7 +53,7 @@ Guidance for Claude when working on paulclarke.nz, Paul Clarke's portfolio, rés
 ## The CV
 
 - The printed CV is two A4 pages; Paul chose this over cutting Experience detail to fit one. After changing the Résumé page or `resume.css`, run `npm run cv`, check that it stays at two pages and that the break falls between roles or sub-roles (the print styles keep roles, sub-roles and points whole), and commit the PDF with the change.
-- The Résumé opens with Paul's profile and lists Strengths in the sidebar, rather than a second set of focus areas. The About page's "What I do" section groups his capabilities under the site's four focus areas plus Design leadership.
+- The Résumé opens with Paul's profile and lists Strengths in the sidebar, rather than a second set of focus areas. Its Case studies section is one sentence linking each focus area's filter on the Work page, so it does not grow with every new case study. The About page's "What I do" section groups his capabilities under the site's four focus areas plus Design leadership.
 - Keep a phone number off the public site.
 
 ## Open items
@@ -61,7 +61,7 @@ Guidance for Claude when working on paulclarke.nz, Paul Clarke's portfolio, rés
 - **Leaving Totara.** Paul's official end date is January 2027 (gardening leave from late November 2026). `totaraEnd` in `src/_data/site.json` holds it and is used only on the Résumé and CV. The homepage and About page say "Until recently" so nothing reads as future-dated. Keep "Head of Design" and "I lead" in the homepage hero.
 - **Brand work.** The Silverstripe brand case study is live. Paul will add more brand work over time, and plans a motion graphic of the brand creation process and cleaner process sheets from Figma to replace the current construction image. The company logo version Paul designed alone, between the second and current versions, is not shown because there is no artwork for it yet.
 - **Design leadership case study.** Remind Paul about this. The homepage has four focus tiles and no Design leadership tile, on purpose for now. The next step is one case study on building the Totara design practice (for example a competency framework and training, design operations, playbooks, communication channels and critique sessions), picking the three or four practices that changed how the team worked. Once it exists, add Design leadership to `focusAreas.json`, rethink the homepage tile layout for five, consider tagging the AI-first practice and design maturity labels case studies too, and check Totara clearance.
-- **About page.** The hospitality and trades paragraph uses Paul's own list; "looking after guests" and "shaping a park for the season" are paraphrases to confirm.
+- **About page.** The hospitality and trades paragraph uses Paul's own list; "looking after guests" is a paraphrase to confirm.
 - **Clearance.** The product health, research repository and design maturity labels case studies describe internal processes. Paul is confirming with Totara that they can be published.
 - **Claims to confirm.** The design maturity labels outcomes ("reviews converged faster", "contentious calls reached me early") are not yet backed by measures. The AI-first practice reflection is marked as a draft in the source.
 - **Earlier work details.** "Momentum sub-sites: Venator and RPM" needs a few words of context, and "JBSL" may need the company's full name.
