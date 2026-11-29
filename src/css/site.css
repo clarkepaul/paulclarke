@@ -513,6 +513,11 @@ main > .section:last-child {
 	margin-bottom: var(--space-m);
 }
 
+/* The hero statement is a full sentence, so it sits lighter than other headings */
+.hero__text h1 {
+	font-weight: 500;
+}
+
 /* Key words in the hero: a highlighter stroke behind the lower part of the word, in a tint of the
    highlight colour. Upright and the same colour as the heading, so it does not read as a link. */
 .hero__mark {
