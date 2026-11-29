@@ -16,6 +16,7 @@
 	--color-highlight: #7c942e; /* olive green, 3.1:1 on the page colour */
 	--color-mark: color-mix(in srgb, var(--color-highlight) 30%, var(--color-page)); /* highlighter tint behind key words */
 	--color-strong: #000000;
+	--color-rule: color-mix(in srgb, var(--color-muted) 35%, var(--color-page)); /* light divider lines; follows dark mode through the two tokens */
 
 	/* Chart series, darkest to lightest */
 	--color-series-1: #1e202b;
@@ -225,7 +226,7 @@ main > .section:last-child {
 .band {
 	margin-block: var(--space-xl);
 	padding-block: var(--space-xl);
-	border-block: 1px solid var(--color-muted);
+	border-block: 1px solid var(--color-rule);
 }
 
 /* More space above each heading than below, so each heading belongs to what follows it */
