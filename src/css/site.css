@@ -539,16 +539,15 @@ main > .section:last-child {
 	}
 
 	.hero__text {
-		grid-column: 2 / span 6; /* stops at the portrait's edge, so the heading never sits on the photo */
+		grid-column: 1 / span 7; /* column 8 is left empty, so the heading never sits on the photo */
 		grid-row: 1;
 		margin-bottom: 0;
 		padding-top: 1.2rem;
 	}
 
 	.hero__image {
-		grid-column: 8 / span 4;
+		grid-column: 9 / span 4;
 		grid-row: 1;
-		padding-inline: 10px;
 	}
 }
 
