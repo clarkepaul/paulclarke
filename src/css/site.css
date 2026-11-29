@@ -25,9 +25,11 @@
 	--color-series-stroke: #666666;
 
 	/* Type */
-	--font-sans: "DM Sans", system-ui, sans-serif;
-	--font-display: "Fraunces", Georgia, serif;
+	--font-sans: "Inter", system-ui, sans-serif;
+	--font-display: var(--font-sans); /* Headings use Inter too, at a heavier weight */
 	--font-mono: "DM Mono", ui-monospace, monospace;
+	--weight-heading: 600;
+	--tracking-heading: -0.02em;
 
 	--text-body: 1rem;
 	--leading-body: 1.444;
@@ -138,7 +140,8 @@ h2,
 h3 {
 	margin: 0 0 var(--space-m);
 	font-family: var(--font-display);
-	font-weight: 500;
+	font-weight: var(--weight-heading);
+	letter-spacing: var(--tracking-heading);
 }
 
 h1 {
@@ -569,7 +572,8 @@ main > .section:last-child {
 .card__title {
 	font-family: var(--font-display);
 	font-size: var(--text-h3);
-	font-weight: 500;
+	font-weight: var(--weight-heading);
+	letter-spacing: var(--tracking-heading);
 	line-height: var(--leading-h3);
 }
 
@@ -706,7 +710,8 @@ main > .section:last-child {
 .focus-tile__title {
 	margin: 0 0 var(--space-xs);
 	font-family: var(--font-display);
-	font-weight: 500;
+	font-weight: var(--weight-heading);
+	letter-spacing: var(--tracking-heading);
 }
 
 .focus-tile__title a {
@@ -857,6 +862,7 @@ main > .section:last-child {
 .term-list dt {
 	font-family: var(--font-display);
 	font-size: 1.25rem;
+	font-weight: var(--weight-heading);
 }
 
 .term-list dd {
@@ -974,6 +980,7 @@ main > .section:last-child {
 .example__cover-title {
 	font-family: var(--font-display);
 	font-size: 1.25rem;
+	font-weight: var(--weight-heading);
 }
 
 .note {
