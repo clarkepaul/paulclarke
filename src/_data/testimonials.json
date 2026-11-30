@@ -2,16 +2,19 @@
 	{
 		"quote": "He's one of the best managers I've had. Whenever I needed feedback, he got back to me quickly, and it was always useful and actionable … He's very strong in experience strategy and makes sure the team understands why we're making a decision, not just what we're making.",
 		"name": "Kim Seng Ng",
-		"role": "Senior UX/UI Designer, Totara"
+		"role": "Senior UX/UI Designer",
+		"org": "Totara"
 	},
 	{
 		"quote": "He brings real foresight and vision to organisations that want user experience at the forefront of their software. Paul leads by example and works efficiently and constructively across disciplines, always looking for consistency across the platform so customers get a seamless experience.",
 		"name": "Loren Rodger",
-		"role": "Product Manager, Totara"
+		"role": "Product Manager",
+		"org": "Totara"
 	},
 	{
 		"quote": "Paul is a true innovator in his field who brings dedication and excellence to his work. While working at HR Magazine Paul was instrumental in our rebranding and change of design direction.",
 		"name": "Marcel Chambers",
-		"role": "HR Magazine, Hong Kong"
+		"role": "Business Development Manager",
+		"org": "HR Magazine, Hong Kong"
 	}
 ]
