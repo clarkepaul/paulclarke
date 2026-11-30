@@ -237,6 +237,11 @@ main > .section:last-child {
 	margin-block: calc(var(--space-xl) * 1.5);
 }
 
+/* The same extra room above a section only */
+.section--space-above {
+	margin-top: calc(var(--space-xl) * 1.5);
+}
+
 /* Heading on the left, text on the right ending in line with the hero portrait. The opening paragraph is larger. */
 .split__body > p:first-child {
 	font-size: clamp(1.111rem, 1rem + 0.35vw, 1.278rem);
