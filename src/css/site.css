@@ -29,6 +29,7 @@
 	--font-sans: "Inter", system-ui, sans-serif;
 	--font-display: var(--font-sans); /* Headings use Inter too, at a heavier weight */
 	--font-mono: "DM Mono", ui-monospace, monospace;
+	--font-serif: "Literata", Georgia, serif; /* quotes only; the same serif as the Résumé */
 	--weight-heading: 600;
 	--tracking-heading: -0.02em;
 
@@ -51,6 +52,9 @@
 	--space-l: 3rem;
 	--space-xl: 4.444rem;
 	--space-hero: 4rem;
+
+	/* Corners: one radius for the portrait and cards */
+	--radius: 8px;
 
 	/* Layout */
 	--page-max: 1500px;
@@ -218,6 +222,71 @@ main > .section:last-child {
 @media (min-width: 768px) {
 	.section__inner {
 		max-width: calc(100% * 8 / 12);
+	}
+}
+
+/* Full 12-column width, like the hero. Used on the homepage for now. */
+@media (min-width: 768px) {
+	.section__inner--wide {
+		max-width: none;
+	}
+}
+
+/* More room above and below a section that needs to stand apart, such as the homepage introduction */
+.section--spacious {
+	margin-block: calc(var(--space-xl) * 1.5);
+}
+
+/* Heading on the left, text on the right ending in line with the hero portrait. The opening paragraph is larger. */
+.split__body > p:first-child {
+	font-size: clamp(1.111rem, 1rem + 0.35vw, 1.278rem);
+	line-height: 1.5;
+}
+
+.split__heading h2 {
+	margin-bottom: var(--space-xs);
+}
+
+/* A section heading with a link on the right, on the same line */
+.section-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	column-gap: var(--space-m);
+	margin: var(--space-l) 0 var(--space-m);
+}
+
+.section-head h2,
+.section-head p {
+	margin: 0 !important;
+}
+
+@media (min-width: 768px) {
+	.split {
+		display: grid;
+		grid-template-columns: repeat(12, 1fr);
+		column-gap: 0;
+	}
+
+	.split__heading {
+		grid-column: 1 / span 4;
+	}
+
+	/* Level with the first line of the text: no top margin, and nudged down to share its line */
+	.section .split__heading h2:not(.card__title) {
+		margin-top: 0;
+		padding-top: 0.2em;
+	}
+
+	.split__body {
+		grid-column: 5 / span 8;
+	}
+}
+
+@media (min-width: 1024px) {
+	.split__body {
+		grid-column: 6 / span 7;
 	}
 }
 
@@ -525,7 +594,12 @@ main > .section:last-child {
 
 .hero__image img {
 	display: block;
-	border-radius: 12px;
+	border-radius: var(--radius);
+}
+
+/* Short line under the hero heading */
+.hero__note {
+	margin: var(--space-m) 0 0;
 }
 
 /* Role label above the hero heading */
@@ -652,8 +726,8 @@ main > .section:last-child {
 /* Homepage quotes: stacked in the content column, then three across the full grid on wide screens */
 .quotes {
 	display: grid;
-	gap: var(--space-s);
-	margin: 0 auto;
+	gap: var(--space-l);
+	margin: 0;
 	padding: 0;
 	list-style: none;
 }
@@ -662,49 +736,61 @@ main > .section:last-child {
 	margin-top: 0;
 }
 
-@media (min-width: 768px) {
-	.quotes {
-		max-width: calc(100% * 8 / 12);
-	}
-}
-
 @media (min-width: 1024px) {
 	.quotes {
 		grid-template-columns: repeat(3, 1fr);
-		max-width: none;
 	}
 }
 
+/* Open text, no card: cards are kept for things you can click. A large serif quote mark introduces each one. */
+/* The quote and caption are indented; the mark hangs in the indent, beside the first line */
 .quote {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	height: 100%;
 	margin: 0;
-	padding: var(--space-m);
-	border-radius: 12px;
-	background: var(--color-surface);
+	padding-left: 2.5rem;
+}
+
+.quote__mark {
+	position: absolute;
+	top: -0.12em;
+	left: 0;
+	color: var(--color-highlight);
+	font-family: var(--font-serif);
+	font-size: 3.5rem;
+	line-height: 1;
 }
 
 .quote blockquote {
 	margin: 0 0 var(--space-m);
+	font-family: var(--font-serif);
+	font-size: 1.111rem;
+	line-height: 1.55;
 }
 
 .quote blockquote p {
 	margin: 0;
 }
 
-/* Name and role sit at the foot of each card, so they line up across the row */
+/* Name, then role and organisation smaller, at the foot so names line up across the row */
 .quote figcaption {
 	margin-top: auto;
-	padding-top: var(--space-s);
-	border-top: 1px solid var(--color-rule);
-	color: var(--color-muted);
 	font-size: var(--text-small);
 }
 
 .quote figcaption strong {
+	display: block;
 	color: var(--color-ink);
 	font-weight: 600;
+}
+
+.quote__role {
+	display: block;
+	color: var(--color-muted);
+	font-size: 0.8rem;
+	line-height: 1.45;
 }
 
 /* Homepage focus area tiles: two by two from tablet up; the whole tile is the link */
@@ -726,9 +812,15 @@ main > .section:last-child {
 	flex-direction: column;
 	padding: var(--space-m);
 	border: 1px solid transparent;
-	border-radius: 12px;
+	border-radius: var(--radius);
 	background: var(--color-surface);
 	transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+@media (min-width: 768px) {
+	.focus-tile {
+		padding: var(--space-l);
+	}
 }
 
 .focus-tile:hover {
@@ -780,7 +872,7 @@ main > .section:last-child {
 	content: "";
 	position: absolute;
 	inset: 0;
-	border-radius: 12px;
+	border-radius: var(--radius);
 }
 
 .focus-tile__more {

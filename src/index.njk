@@ -4,29 +4,41 @@ permalink: /index.html
 title: Paul Clarke — Head of Design
 description: Head of Design with a multidisciplinary background in brand, experience, strategy and design systems.
 bodyClass: home
+extraFonts: https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400&display=swap
 ---
 <section class="hero">
 	<div class="hero__text">
 		<p class="label hero__role">Head of Design</p>
 		<h1>I combine strategic thinking and creative expertise to shape <em class="hero__mark">experiences</em> and <em class="hero__mark">brands</em>. I lead design teams and build systems that <em class="hero__mark">scale</em>.</h1>
+		<p class="hero__note">I'm looking for my next role, and would love to <a href="/contact.html">hear from you</a>.</p>
 	</div>
 	<div class="hero__image">
 		<img src="/images/paul-clarke.jpg" width="667" height="1000" alt="Paul Clarke, smiling, in a dark green T-shirt against a pale sage background">
 	</div>
 </section>
 
-<section class="section">
-	<div class="section__inner">
-		<p>I'm a multidisciplinary designer and design leader. Over the years my work has ranged from brand, print and marketing to websites, products and services, and from user research to product strategy.</p>
-		<p>Until recently, I led design across <a href="https://www.totara.com/">Totara</a>'s learning platform, covering UX strategy, design systems, accessibility and the tooling that connects design to code. I also moved Totara's design practice to an AI-first way of working.</p>
-		<p>Before Totara, I spent more than ten years at <a href="https://www.silverstripe.com/">Silverstripe</a>, leading UX for the open-source CMS and Silverstripe Cloud, and helping build the all-of-government Common Web Platform.</p>
-		<p>I'm now looking for my next design leadership role, and would love to <a href="/contact.html">hear from you</a>.</p>
+{#- The homepage uses the full 12-column grid, like the hero. Other pages keep the centred column for now. #}
+<section class="section section--spacious" aria-labelledby="about-heading">
+	<div class="section__inner section__inner--wide split">
+		<div class="split__heading">
+			<h2 id="about-heading">How I got here</h2>
+			<p><a href="/about.html">More about me</a></p>
+		</div>
+		<div class="split__body">
+			<p>I'm a multidisciplinary designer and design leader. Over the years my work has ranged from brand, print and marketing to websites, products and services, and from user research to product strategy.</p>
+			<p>Until recently, I led design across <a href="https://www.totara.com/">Totara</a>'s learning platform, covering UX strategy, design systems, accessibility and the tooling that connects design to code. I also moved Totara's design practice to an AI-first way of working.</p>
+			<p>Before Totara, I spent more than ten years at <a href="https://www.silverstripe.com/">Silverstripe</a>, leading UX for the open-source CMS and Silverstripe Cloud, and helping build the all-of-government Common Web Platform.</p>
+			<p>Outside work I have a family to entertain and wrangle, a retro bus we use as a family motorhome, and a garden to tend. I spend as much time near the water as I can.</p>
+		</div>
 	</div>
 </section>
 
-<section class="section">
-	<div class="section__inner">
-		<h2>Focus areas</h2>
+<section class="section" aria-labelledby="focus-heading">
+	<div class="section__inner section__inner--wide">
+		<div class="section-head">
+			<h2 id="focus-heading">Focus areas</h2>
+			<p><a href="/work.html">All case studies</a></p>
+		</div>
 		<ul class="focus-tiles" role="list">
 			{%- for area in focusAreas %}
 			<li class="focus-tile">
@@ -37,33 +49,25 @@ bodyClass: home
 			</li>
 			{%- endfor %}
 		</ul>
-		<p><a href="/work.html">See all case studies</a></p>
 	</div>
 </section>
 
 <section class="section" aria-labelledby="what-people-say">
-	<div class="section__inner">
+	<div class="section__inner section__inner--wide">
 		<h2 id="what-people-say">What people say</h2>
 		<p>From people I've led and worked alongside, taken from their LinkedIn recommendations.</p>
-	</div>
-	<ul class="quotes" role="list">
-		{%- for item in testimonials %}
-		<li>
-			<figure class="quote">
-				<blockquote>
-					<p>“{{ item.quote }}”</p>
-				</blockquote>
-				<figcaption><strong>{{ item.name }}</strong><br>{{ item.role }}</figcaption>
-			</figure>
-		</li>
-		{%- endfor %}
-	</ul>
-</section>
-
-<section class="section">
-	<div class="section__inner">
-		<h2>About</h2>
-		<p>Outside work I have a family to entertain and wrangle, a retro bus we use as a family motorhome, and a garden to tend. I spend as much time near the water as I can. <a href="/about.html">More about me</a></p>
-		{% include "partials/cta.njk" %}
+		<ul class="quotes" role="list">
+			{%- for item in testimonials %}
+			<li>
+				<figure class="quote">
+					<span class="quote__mark" aria-hidden="true">“</span>
+					<blockquote>
+						<p>{{ item.quote }}</p>
+					</blockquote>
+					<figcaption><strong>{{ item.name }}</strong><span class="quote__role">{{ item.role }}<br>{{ item.org }}</span></figcaption>
+				</figure>
+			</li>
+			{%- endfor %}
+		</ul>
 	</div>
 </section>
