@@ -1,8 +1,10 @@
 {#- Lists every case study, each tagged with its focus areas (src/_data/focusAreas.json).
-    Set `cardHeading` to h2 or h3 to fit the page's heading levels. js/work-filter.js filters the list by data-focus. -#}
-<ul class="cards" role="list">
+    Set `cardHeading` to h2 or h3 to fit the page's heading levels. js/work-filter.js filters the list by data-focus.
+    Each card is one link: the title link stretches over the whole card, like the homepage focus tiles.
+    The cards work without images; a case study image can go above the title later. -#}
+<ul class="cards cards--link" role="list">
 {%- for study in collections.caseStudies %}
-	<li class="card" data-focus="{{ study.data.focus | join(' ') }}">
+	<li class="card card--link" data-focus="{{ study.data.focus | join(' ') }}">
 		<{{ cardHeading }} class="card__title"><a href="{{ study.url }}">{{ study.data.heading }}</a></{{ cardHeading }}>
 		<p>{{ study.data.summary }}</p>
 		{%- if study.data.focus %}
@@ -12,6 +14,7 @@
 			{%- endif %}{% endfor %}
 		</ul>
 		{%- endif %}
+		<p class="card__more" aria-hidden="true">Read case study <span class="nowrap">{% icon "arrow-right" %}</span></p>
 	</li>
 {%- endfor %}
 </ul>
