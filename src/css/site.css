@@ -450,9 +450,9 @@ main > .section:last-child {
 	position: absolute;
 	z-index: -1;
 	left: -0.9em;
-	bottom: -0.2em;
+	bottom: -0.3em;
 	width: 0;
-	height: 0.2em;
+	height: 0.1em;
 	background: var(--color-highlight);
 	transition: width 0.3s ease;
 }
