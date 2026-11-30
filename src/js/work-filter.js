@@ -10,6 +10,12 @@
 	var status = document.querySelector('[data-filter-status]');
 	var keys = buttons.map(function (b) { return b.dataset.filter; });
 
+	// Each card gets its own transition name, so a view transition can move it to its new place
+	cards.forEach(function (card, i) {
+		card.style.viewTransitionName = 'case-study-' + i;
+	});
+	var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 	function apply(key, announce) {
 		if (keys.indexOf(key) === -1) key = 'all';
 		var shown = 0;
@@ -37,7 +43,13 @@
 
 	group.addEventListener('click', function (event) {
 		var button = event.target.closest('[data-filter]');
-		if (button) apply(button.dataset.filter, true);
+		if (!button) return;
+		// Animate the change where the browser supports view transitions and motion is welcome; otherwise switch at once
+		if (document.startViewTransition && !reduceMotion.matches) {
+			document.startViewTransition(function () { apply(button.dataset.filter, true); });
+		} else {
+			apply(button.dataset.filter, true);
+		}
 	});
 
 	group.hidden = false;
