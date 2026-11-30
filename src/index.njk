@@ -41,6 +41,25 @@ bodyClass: home
 	</div>
 </section>
 
+<section class="section" aria-labelledby="what-people-say">
+	<div class="section__inner">
+		<h2 id="what-people-say">What people say</h2>
+		<p>From people I've led and worked alongside, taken from their LinkedIn recommendations.</p>
+	</div>
+	<ul class="quotes" role="list">
+		{%- for item in testimonials %}
+		<li>
+			<figure class="quote">
+				<blockquote>
+					<p>“{{ item.quote }}”</p>
+				</blockquote>
+				<figcaption><strong>{{ item.name }}</strong><br>{{ item.role }}</figcaption>
+			</figure>
+		</li>
+		{%- endfor %}
+	</ul>
+</section>
+
 <section class="section">
 	<div class="section__inner">
 		<h2>About</h2>
