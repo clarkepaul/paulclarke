@@ -1016,6 +1016,7 @@ main > .section:last-child {
 	background: transparent;
 	color: var(--color-ink);
 	font: inherit;
+	font-size: var(--text-small);
 	cursor: pointer;
 }
 
