@@ -2,10 +2,11 @@
     Set `cardHeading` to h2 or h3 to fit the page's heading levels. js/work-filter.js filters the list by data-focus.
     Each card is one link: the title link stretches over the whole card, like the homepage focus tiles.
     A case study can set `thumbnail` (an image path) in its front matter to show a fixed-width image to the left of the text.
+    Logos sit centred on a white tile; add `thumbnailPhoto: true` for a photo that fills the tile, cropped to a square.
     The image is decorative (empty alt), because the title already names the case study. -#}
 <ul class="cards cards--link" role="list">
 {%- for study in collections.caseStudies %}
-	<li class="card card--link{% if study.data.thumbnail %} card--thumb{% endif %}" data-focus="{{ study.data.focus | join(' ') }}">
+	<li class="card card--link{% if study.data.thumbnail %} card--thumb{% endif %}{% if study.data.thumbnailPhoto %} card--photo{% endif %}" data-focus="{{ study.data.focus | join(' ') }}">
 		{%- if study.data.thumbnail %}
 		<div class="card__thumb"><img src="{{ study.data.thumbnail }}" alt="" loading="lazy"></div>
 		<div class="card__body">

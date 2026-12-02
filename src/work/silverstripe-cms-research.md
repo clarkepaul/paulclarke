@@ -5,6 +5,8 @@ permalink: /case-study-silverstripe-cms-research.html
 heading: Turning usability research into a rebuilt CMS interface
 title: Turning usability research into a rebuilt CMS interface — Paul Clarke
 description: How usability testing of Silverstripe CMS led to a clearer, more modern interface, and a front-end rebuild in Bootstrap that Paul Clarke carried out himself.
+thumbnail: /images/silverstripe-cms/sketchbook.jpg
+thumbnailPhoto: true
 summary: Usability testing with six organisations that reshaped the Silverstripe CMS interface, followed by a front-end rebuild I carried out myself.
 ---
 

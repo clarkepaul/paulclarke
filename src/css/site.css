@@ -738,6 +738,18 @@ main > .section:last-child {
 	height: auto;
 }
 
+/* Photos fill the tile, cropped to a square */
+.card--photo .card__thumb {
+	overflow: hidden;
+	padding: 0;
+	background: none;
+}
+
+.card--photo .card__thumb img {
+	height: 100%;
+	object-fit: cover;
+}
+
 @media (min-width: 768px) {
 	.card--thumb {
 		display: grid;
