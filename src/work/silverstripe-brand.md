@@ -5,6 +5,7 @@ permalink: /case-study-silverstripe-brand.html
 heading: Evolving the Silverstripe brand into a family of product brands
 title: Evolving the Silverstripe brand into a family of product brands — Paul Clarke
 description: How Paul Clarke evolved the Silverstripe brand and built a family of product marks from one glyph, for Silverstripe Cloud, Silverstripe Cloud Public Sector and Silverstripe CMS.
+thumbnail: /images/silverstripe/silverstripe-cloud-logo.svg
 summary: Evolving a company brand and building marks for its products from one shared glyph, so each product could stand on its own and still belong to Silverstripe.
 ---
 

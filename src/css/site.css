@@ -710,9 +710,46 @@ main > .section:last-child {
 	border-radius: var(--radius);
 }
 
+.card__summary {
+	font-size: var(--text-small);
+}
+
 .card__more {
 	margin: var(--space-m) 0 0;
 	font-weight: 500;
+}
+
+/* Card thumbnail: a fixed-width white tile, like the logo frames in case studies, so logos read in light and dark mode.
+   On phones it sits above the text; from tablet up it sits to the left. */
+.card__thumb {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 10rem;
+	aspect-ratio: 1;
+	margin-bottom: var(--space-m);
+	padding: var(--space-s);
+	border-radius: var(--radius);
+	background: #ffffff;
+}
+
+.card__thumb img {
+	width: 100%;
+	height: auto;
+}
+
+@media (min-width: 768px) {
+	.card--thumb {
+		display: grid;
+		grid-template-columns: 12rem minmax(0, 1fr);
+		gap: var(--space-l);
+		align-items: start;
+	}
+
+	.card--thumb .card__thumb {
+		width: 100%;
+		margin-bottom: 0;
+	}
 }
 
 /* Work page filter: cards glide to their new places, and cards leaving or arriving fade (see js/work-filter.js) */
