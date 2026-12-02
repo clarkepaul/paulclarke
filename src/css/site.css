@@ -28,18 +28,22 @@
 	/* Type */
 	--font-sans: "Inter", system-ui, sans-serif;
 	--font-display: var(--font-sans); /* Headings use Inter too, at a heavier weight */
-	--font-mono: "DM Mono", ui-monospace, monospace;
-	--font-serif: "Literata", Georgia, serif; /* quotes only; the same serif as the Résumé */
+	--font-mono: "JetBrains Mono", ui-monospace, monospace;
+	--font-serif: "Fraunces", Georgia, serif; /* large section titles (.section-title) and the homepage quotes, on trial */
 	--weight-heading: 600;
 	--tracking-heading: -0.02em;
 
 	--text-body: 1rem;
-	--leading-body: 1.444;
-	--text-small: 0.9rem;
-	--text-label: 1.111rem;
+	--leading-body: 1.65; /* reading text: generous, for an editorial feel */
+	--leading-compact: 1.45; /* short or small text: card summaries, captions, tables, meta lines */
+	--text-small: 0.833rem; /* 15px */
+	--text-xsmall: 0.667rem; /* 12px */
+	--text-label: var(--text-xsmall); /* mono labels */
+	--tracking-label: 0.08em; /* mono labels are uppercase, so they need extra letter-spacing */
 	--leading-label: 1.4;
-	--text-nav: 0.833rem;
+	--text-nav: var(--text-small);
 	--text-h1: clamp(1.8rem, 1.1rem + 2.4vw, 3rem);
+	--text-hero: clamp(2rem, 0.9rem + 3.9vw, 4rem); /* homepage hero heading: 72px on wide screens, twice the 36px section title */
 	--leading-h1: 1.27;
 	--text-h3: clamp(1.5rem, 1.25rem + 0.9vw, 1.889rem);
 	--leading-h3: 1.235;
@@ -242,14 +246,34 @@ main > .section:last-child {
 	margin-top: calc(var(--space-xl) * 1.5);
 }
 
-/* Heading on the left, text on the right ending in line with the hero portrait. The opening paragraph is larger. */
-.split__body > p:first-child {
-	font-size: clamp(1.111rem, 1rem + 0.35vw, 1.278rem);
-	line-height: 1.5;
-}
-
+/* Heading on the left, text on the right ending in line with the hero portrait */
 .split__heading h2 {
 	margin-bottom: var(--space-xs);
+}
+
+/* Small label above a section title, such as "How I got here" */
+.eyebrow {
+	margin: 0 0 var(--space-xs);
+	color: var(--color-muted);
+	font-family: var(--font-mono);
+	font-size: var(--text-label);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	line-height: var(--leading-label);
+}
+
+/* Large serif section title, about 36px. Overrides the mono label style that other section headings use
+   (.section h2, set further down), so the selector is one step more specific. */
+.section h2.section-title:not(.card__title) {
+	margin: 0 0 var(--space-m);
+	color: var(--color-ink);
+	font-family: var(--font-serif);
+	font-size: clamp(1.667rem, 1.35rem + 1vw, 2rem);
+	font-weight: 400;
+	letter-spacing: -0.01em;
+	line-height: 1.15;
+	text-transform: none;
+	text-wrap: balance;
 }
 
 /* A section heading with a link on the right, on the same line */
@@ -276,10 +300,12 @@ main > .section:last-child {
 
 	.split__heading {
 		grid-column: 1 / span 4;
+		padding-right: var(--gutter); /* keeps a large title clear of the text beside it */
 	}
 
 	/* Level with the first line of the text: no top margin, and nudged down to share its line */
-	.section .split__heading h2:not(.card__title) {
+	.section .split__heading h2:not(.card__title):not(.section-title),
+	.split__heading .eyebrow {
 		margin-top: 0;
 		padding-top: 0.2em;
 	}
@@ -410,17 +436,36 @@ main > .section:last-child {
 .site-header__name {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.5em;
+	gap: 0.667rem; /* 12px between the mark and the name */
 	color: var(--color-ink);
-	font-size: var(--text-label);
+	font-size: 0.889rem; /* 16px */
 	line-height: 1;
 	text-decoration: none;
 }
 
+/* The mark spans both lines: the name, and the role in small mono type under it */
 .site-header__mark {
-	width: 1.2em; /* the artwork has space around it, so the mark itself is about the height of the name */
-	height: 1.2em;
+	width: 2rem; /* 36px; the artwork has space around it, so the mark itself is about the height of the two lines */
+	height: 2rem;
 	fill: currentColor;
+}
+
+.site-header__text {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2em;
+}
+
+.site-header__role {
+	color: var(--color-muted);
+	font-family: var(--font-mono);
+	font-size: var(--text-label);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+}
+
+.site-header__name:hover .site-header__title {
+	color: var(--color-muted);
 }
 
 .site-nav ul {
@@ -548,6 +593,8 @@ main > .section:last-child {
 	font-family: var(--font-mono);
 	font-size: var(--text-label);
 	font-weight: 400;
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
 	line-height: var(--leading-label);
 }
 
@@ -560,7 +607,7 @@ main > .section:last-child {
 	margin: 0 0 var(--space-xs);
 	font-family: var(--font-sans);
 	font-size: var(--text-small);
-	line-height: var(--leading-body);
+	line-height: var(--leading-compact);
 }
 
 /* Hero: heading beside the portrait from tablet up, stacked above it on small screens */
@@ -577,9 +624,14 @@ main > .section:last-child {
 	margin-bottom: var(--space-m);
 }
 
-/* The hero statement is a full sentence, so it sits lighter than other headings */
+/* The hero statement is a full sentence, so it sits lighter than other headings, in the serif */
 .hero__text h1 {
-	font-weight: 500;
+	font-family: var(--font-serif); /* Fraunces, on trial, like the section titles */
+	font-size: var(--text-hero);
+	font-weight: 400;
+	letter-spacing: -0.015em;
+	line-height: 1.12;
+	text-wrap: balance; /* evens out the lines, so "scale" is never left on its own */
 }
 
 /* Key words in the hero: a highlighter stroke behind the lower part of the word, in a tint of the
@@ -602,14 +654,92 @@ main > .section:last-child {
 	border-radius: var(--radius);
 }
 
-/* Short line under the hero heading */
-.hero__note {
+/* Availability above the hero heading: a dot in the highlight colour, then the status in the label style */
+.hero__status {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0 0.5em;
+	margin: 0 0 var(--space-s);
+	font-size: var(--text-label);
+}
+
+/* The separator travels with the location, so on phones the location starts a new line with it */
+.hero__status-sep {
+	margin-right: 0.3em;
+	color: var(--color-rule);
+}
+
+.status-dot {
+	width: 0.6em;
+	height: 0.6em;
+	margin-right: 0.15em;
+	border-radius: 50%;
+	background: var(--color-highlight);
+}
+
+/* Short introduction under the hero heading, in body text */
+.hero__intro {
+	max-width: 34rem;
 	margin: var(--space-m) 0 0;
 }
 
-/* Role label above the hero heading */
-.hero__role {
-	margin: 0 0 var(--space-s);
+/* Calls to action under the hero heading */
+.hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs) var(--space-s);
+	margin: var(--space-l) 0 0;
+}
+
+/* Buttons: links styled as pills, like the Work page filters. Primary is filled, secondary is outlined. */
+.button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	min-height: 44px;
+	padding: 0.55rem 1.3rem;
+	border: 1px solid var(--color-ink);
+	border-radius: 999px;
+	font-weight: 500;
+	text-decoration: none;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.button--primary {
+	background: var(--color-ink);
+	color: var(--color-page);
+}
+
+.button--primary:hover {
+	background: var(--color-strong);
+	border-color: var(--color-strong);
+	color: var(--color-page);
+}
+
+.button--secondary {
+	background: transparent;
+	color: var(--color-ink);
+}
+
+.button--secondary:hover {
+	background: var(--color-mark);
+	color: var(--color-ink);
+}
+
+.button .icon {
+	transition: transform 0.2s ease;
+}
+
+.button:hover .icon {
+	transform: translateX(0.2em);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.button,
+	.button .icon {
+		transition: none;
+	}
 }
 
 @media (min-width: 768px) {
@@ -634,6 +764,17 @@ main > .section:last-child {
 	.hero__text {
 		padding-top: var(--space-hero);
 	}
+}
+
+/* Short and small text keeps tighter lines than reading text, so it holds together as a block */
+.card__summary,
+.focus-tile p,
+.example figcaption,
+.data-table,
+.term-list,
+.stage-list,
+.quote figcaption {
+	line-height: var(--leading-compact);
 }
 
 /* Cards and highlights: more space between items than between a title and its text */
@@ -814,7 +955,9 @@ main > .section:last-child {
 	border-radius: 999px;
 	color: var(--color-muted);
 	font-family: var(--font-mono);
-	font-size: var(--text-small);
+	font-size: var(--text-label);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
 }
 
 /* Work page filters: a row of toggle buttons; the pressed one is filled */
@@ -1103,7 +1246,7 @@ main > .section:last-child {
 	border: 1.5px solid currentColor;
 	border-radius: 3px;
 	font-family: var(--font-mono);
-	font-size: 0.75rem;
+	font-size: var(--text-label);
 	letter-spacing: 0.06em;
 	line-height: 1.4;
 	text-transform: uppercase;
@@ -1195,7 +1338,8 @@ main > .section:last-child {
 	margin-bottom: var(--space-xs);
 	color: var(--color-muted);
 	font-family: var(--font-mono);
-	font-size: var(--text-small);
+	font-size: var(--text-label);
+	letter-spacing: 0.02em; /* captions are sentences, so they stay in sentence case */
 }
 
 .example__frame,
@@ -1295,7 +1439,10 @@ main > .section:last-child {
 .data-table thead th {
 	color: var(--color-muted);
 	font-family: var(--font-mono);
+	font-size: var(--text-label);
 	font-weight: 400;
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
 }
 
 .data-table tbody th {
