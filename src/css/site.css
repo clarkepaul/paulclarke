@@ -750,6 +750,7 @@ main > .section:last-child {
 }
 
 .button--secondary {
+	border-color: var(--color-rule); /* a light outline; the text carries the button */
 	background: transparent;
 	color: var(--color-ink);
 }
@@ -1011,7 +1012,7 @@ main > .section:last-child {
 	gap: 0.4em;
 	min-height: 44px;
 	padding: 0.4rem 1rem;
-	border: 1px solid var(--color-ink);
+	border: 1px solid var(--color-rule); /* a light outline, like the secondary button */
 	border-radius: 999px;
 	background: transparent;
 	color: var(--color-ink);
@@ -1025,6 +1026,7 @@ main > .section:last-child {
 }
 
 .filters__button[aria-pressed="true"] {
+	border-color: var(--color-ink);
 	background: var(--color-ink);
 	color: var(--color-page);
 }
