@@ -5,6 +5,7 @@ permalink: /case-study-research-repository.html
 heading: Turning six years of customer conversations into a source the roadmap relies on
 title: Turning six years of customer conversations into a source the roadmap relies on — Paul Clarke
 description: Restructuring scattered research notes into a searchable directory that product managers maintain and the roadmap draws on.
+thumbnail: /images/research-repository/roadmap.png
 summary: Restructuring scattered research notes into a directory that product managers maintain and the roadmap draws on.
 ---
 
