@@ -153,8 +153,20 @@ h3 {
 	letter-spacing: var(--tracking-heading);
 }
 
+/* Page titles match the homepage hero: large, lighter serif, lines balanced */
 h1 {
+	font-size: var(--text-hero);
+	font-weight: 400;
+	letter-spacing: -0.015em;
+	line-height: 1.12;
+	text-wrap: balance;
+}
+
+/* Case study titles are full sentences, so they stay at the smaller heading size */
+.case-study h1 {
 	font-size: var(--text-h1);
+	font-weight: var(--weight-heading);
+	letter-spacing: var(--tracking-heading);
 	line-height: var(--leading-h1);
 }
 
@@ -656,15 +668,6 @@ main > .section:last-child {
 	margin-bottom: var(--space-m);
 }
 
-/* The hero statement is a full sentence, so it sits lighter than other headings, in the serif */
-.hero__text h1 {
-	font-family: var(--font-serif); /* Fraunces, on trial, like the section titles */
-	font-size: var(--text-hero);
-	font-weight: 400;
-	letter-spacing: -0.015em;
-	line-height: 1.12;
-	text-wrap: balance; /* evens out the lines, so "scale" is never left on its own */
-}
 
 /* Key words in the hero: a highlighter stroke behind the lower part of the word, in a tint of the
    highlight colour. Upright and the same colour as the heading, so it does not read as a link. */
