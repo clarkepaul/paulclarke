@@ -67,6 +67,18 @@
 		{{ content | safe }}
 	</main>
 
+	<footer class="site-footer">
+		<div class="site-footer__inner">
+			<p class="site-footer__copy">© {{ site.name }} {{ year }}</p>
+			<ul class="site-footer__links" role="list" aria-label="Writing and elsewhere">
+				<li><a href="/blog.html">Writing</a></li>
+				{%- for item in social %}
+				<li><a href="{{ item.url }}">{{ item.label }}</a></li>
+				{%- endfor %}
+			</ul>
+		</div>
+	</footer>
+
 	<script src="/js/theme.js"></script>
 	{%- if hasEmail %}
 	<script src="/js/email.js"></script>

@@ -209,6 +209,52 @@ img {
 	height: auto;
 }
 
+/* Footer: copyright on the left, writing and social links on the right, on every page */
+.site-footer {
+	border-top: 1px solid var(--color-rule);
+	color: var(--color-muted);
+	font-size: var(--text-small);
+	line-height: var(--leading-compact);
+}
+
+.site-footer__inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-s) var(--space-l);
+	max-width: var(--page-max);
+	margin-inline: auto;
+	padding: var(--space-l) var(--gutter);
+}
+
+.site-footer__copy {
+	margin: 0;
+}
+
+.site-footer__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs) var(--space-m);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.site-footer__links li + li {
+	margin-top: 0;
+}
+
+.site-footer__links a {
+	color: var(--color-muted);
+	text-decoration: none;
+}
+
+.site-footer__links a:hover {
+	color: var(--color-ink);
+	text-decoration: underline;
+}
+
 /* Layout
    -------------------------------------------------------------------------- */
 
@@ -1569,6 +1615,8 @@ main > .section:last-child {
 	}
 
 	.site-header,
+	.site-footer,
+	.cta,
 	.skip-link,
 	.no-print {
 		display: none !important;
