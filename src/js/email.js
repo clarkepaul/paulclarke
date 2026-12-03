@@ -9,4 +9,10 @@
 		target.textContent = '';
 		target.appendChild(link);
 	});
+	// Buttons with data-email-link (the homepage call to action, the Contact page) become mailto links showing the address.
+	// The address replaces the text in [data-email-text] if there is one, so an icon beside it stays.
+	document.querySelectorAll('[data-email-link]').forEach(function (link) {
+		link.href = 'mailto:' + address;
+		(link.querySelector('[data-email-text]') || link).textContent = address;
+	});
 })();
