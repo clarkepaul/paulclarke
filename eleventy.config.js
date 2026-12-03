@@ -52,7 +52,9 @@ export default function (eleventyConfig) {
 		if (!iconCache.has(name)) {
 			const svg = readFileSync(join(lucideIcons, `${name}.svg`), "utf8")
 				.replace(/<!--[\s\S]*?-->/, "")
-				.replace(/\s*(class|width|height)="[^"]*"/g, "")
+				// Strip the size, class and stroke width from the <svg> tag only, so CSS sizes the icon and its line weight
+				// stays as before. Shapes inside, such as the envelope in "mail", keep their own width and height.
+				.replace(/<svg[^>]*>/, (tag) => tag.replace(/\s+(class|width|height|stroke-width)="[^"]*"/g, ""))
 				.replace(/\s+/g, " ")
 				.replace(/> </g, "><")
 				.trim();

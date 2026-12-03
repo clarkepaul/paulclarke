@@ -209,6 +209,52 @@ img {
 	height: auto;
 }
 
+/* Footer: copyright on the left, writing and social links on the right, on every page */
+.site-footer {
+	border-top: 1px solid var(--color-rule);
+	color: var(--color-muted);
+	font-size: var(--text-small);
+	line-height: var(--leading-compact);
+}
+
+.site-footer__inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-s) var(--space-l);
+	max-width: var(--page-max);
+	margin-inline: auto;
+	padding: var(--space-l) var(--gutter);
+}
+
+.site-footer__copy {
+	margin: 0;
+}
+
+.site-footer__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs) var(--space-m);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.site-footer__links li + li {
+	margin-top: 0;
+}
+
+.site-footer__links a {
+	color: var(--color-muted);
+	text-decoration: none;
+}
+
+.site-footer__links a:hover {
+	color: var(--color-ink);
+	text-decoration: underline;
+}
+
 /* Layout
    -------------------------------------------------------------------------- */
 
@@ -315,6 +361,36 @@ main > .section:last-child {
 	}
 }
 
+/* Page header with the title on the left and a short introduction on the right, as on the Work page.
+   Phones and tablets stack them, with the introduction kept to a reading width. */
+.page-head p {
+	max-width: var(--measure);
+}
+
+@media (min-width: 1024px) {
+	.page-head {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: var(--gutter);
+		align-items: end; /* the introduction finishes level with the last line of the title */
+	}
+
+	.page-head h1 {
+		grid-column: 1 / span 7;
+		margin-bottom: 0;
+	}
+
+	.page-head p {
+		grid-column: 8 / span 5;
+		margin-bottom: 0.4em; /* sits on the title's baseline rather than below its descenders */
+	}
+
+	/* More room between the header and the filters, now the title has no space of its own below */
+	.page-head + .filters {
+		margin-top: var(--space-l);
+	}
+}
+
 /* A section heading with a link on the right, on the same line */
 .section-head {
 	display: flex;
@@ -363,6 +439,20 @@ main > .section:last-child {
 	.split__body {
 		grid-column: 6 / span 7;
 	}
+}
+
+/* Call to action at the foot of a page, such as "Want the longer story?": the split layout, set off by a light rule above */
+.cta > .section__inner {
+	padding-top: var(--space-xl);
+	border-top: 1px solid var(--color-rule);
+}
+
+.cta .split__body > p:first-child {
+	max-width: var(--measure);
+}
+
+.cta__actions {
+	margin: var(--space-l) 0 0;
 }
 
 /* A section set off by a thin rule above and below, to break up a long page.
@@ -736,6 +826,7 @@ main > .section:last-child {
 	padding: 0.55rem 1.3rem;
 	border: 1px solid var(--color-ink);
 	border-radius: 999px;
+	font-size: var(--text-small); /* matches the filters and arrow links */
 	font-weight: 500;
 	text-decoration: none;
 	transition: background-color 0.2s ease, color 0.2s ease;
@@ -832,28 +923,32 @@ main > .section:last-child {
 	margin: 0 0 var(--space-xs);
 }
 
-/* Linked cards, such as the Work page case studies: one column, styled like the homepage focus tiles,
-   and the whole card is the link. They work without images; an image can sit above the title later. */
+/* Linked cards, such as the Work page case studies: styled like the homepage focus tiles, and the whole card is the link.
+   One column on phones and tablets, two across on wider screens. Each card has an image panel on top, edge to edge. */
 .cards.cards--link {
 	display: grid;
 	gap: calc(var(--space-s) * 2);
 	margin-bottom: var(--space-l);
 }
 
+/* Two across once each card is wide enough for its title; on tablets they stay one column */
+@media (min-width: 1024px) {
+	.cards.cards--link {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--gutter);
+	}
+}
+
 .card--link {
 	position: relative;
+	display: flex;
+	flex-direction: column;
 	margin: 0;
-	padding: var(--space-m);
+	overflow: hidden; /* clips the image panel to the rounded corners */
 	border: 1px solid transparent;
 	border-radius: var(--radius);
 	background: var(--color-surface);
 	transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-@media (min-width: 768px) {
-	.card--link {
-		padding: var(--space-l);
-	}
 }
 
 .card--link[hidden] {
@@ -887,59 +982,70 @@ main > .section:last-child {
 	border-radius: var(--radius);
 }
 
+/* Text under the image; "Read case study" sits at the foot, so it lines up across a row */
+.card__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	padding: var(--space-m);
+}
+
+@media (min-width: 768px) {
+	.card__body {
+		padding: var(--space-l);
+	}
+}
+
 .card__summary {
 	font-size: var(--text-small);
 }
 
 .card__more {
-	margin: var(--space-m) 0 0;
+	margin: auto 0 0;
+	padding-top: var(--space-m);
 	font-size: var(--text-small); /* matches the links on the focus tiles and .more-link */
 	font-weight: 500;
 }
 
-/* Card thumbnail: a fixed-width white tile, like the logo frames in case studies, so logos read in light and dark mode.
-   On phones it sits above the text; from tablet up it sits to the left. */
+/* Image panel: a logo centred on white, like the logo frames in case studies, so it reads in light and dark mode */
 .card__thumb {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 10rem;
-	aspect-ratio: 1;
-	margin-bottom: var(--space-m);
-	padding: var(--space-s);
-	border-radius: var(--radius);
+	aspect-ratio: 16 / 9;
+	overflow: hidden; /* keeps a tall photo to the panel's shape */
+	padding: var(--space-l) 20%;
 	background: #ffffff;
 }
 
 .card__thumb img {
 	width: 100%;
-	height: auto;
+	max-height: 100%;
+	object-fit: contain;
 }
 
-/* Photos fill the tile, cropped to a square */
+/* Photos fill the panel, cropped */
 .card--photo .card__thumb {
-	overflow: hidden;
 	padding: 0;
 	background: none;
 }
 
 .card--photo .card__thumb img {
 	height: 100%;
+	max-height: none;
 	object-fit: cover;
 }
 
-@media (min-width: 768px) {
-	.card--thumb {
-		display: grid;
-		grid-template-columns: 12rem minmax(0, 1fr);
-		gap: var(--space-l);
-		align-items: start;
-	}
+/* No image yet: the first focus area's icon on the highlighter tint */
+.card__thumb--icon {
+	background: var(--color-mark);
+	color: var(--color-ink);
+}
 
-	.card--thumb .card__thumb {
-		width: 100%;
-		margin-bottom: 0;
-	}
+.card__thumb--icon .icon {
+	width: 3rem;
+	height: 3rem;
+	stroke-width: 1.25;
 }
 
 /* Work page filter: cards glide to their new places, and cards leaving or arriving fade (see js/work-filter.js) */
@@ -1496,14 +1602,108 @@ main > .section:last-child {
 	white-space: nowrap;
 }
 
-/* Contact links */
+/* Contact page: the message and email button on the left (columns 1 to 7), a box of other places to find Paul on the right
+   (columns 9 to 12), level with the title. Phones and tablets stack them. */
+.contact__main > p {
+	max-width: var(--measure);
+	text-wrap: pretty; /* no single word left on the last line */
+}
+
+.contact__email {
+	margin-block: var(--space-l);
+}
+
+.contact__elsewhere {
+	margin-top: var(--space-xl);
+	padding: var(--space-s) var(--space-m) var(--space-xs);
+	border-radius: var(--radius);
+	/* A touch of the text colour in the page colour: slightly darker in light mode, slightly lighter in dark mode */
+	background: color-mix(in srgb, var(--color-ink) 4%, var(--color-page));
+}
+
+/* Overrides the space above section headings (.section h2), so the label sits near the top of the box */
+.section .contact__elsewhere h2.label {
+	margin: var(--space-xs) 0;
+}
+
+@media (min-width: 1024px) {
+	.contact {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: var(--gutter);
+		align-items: start;
+	}
+
+	.contact__main {
+		grid-column: 1 / span 7;
+	}
+
+	.contact__elsewhere {
+		grid-column: 9 / span 4;
+		margin-top: 0;
+	}
+}
+
+/* Contact links: one per row, divided by light rules. The service name is the link, with an arrow for an external site;
+   the handle sits small and muted on the right. */
 .link-list {
+	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
 .link-list li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0 var(--space-s);
 	margin: 0;
+	padding-block: var(--space-s);
+}
+
+.link-list li + li {
+	border-top: 1px solid var(--color-rule);
+}
+
+.link-list a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3em;
+	font-size: var(--text-small);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.link-list a:hover {
+	color: var(--color-ink);
+	text-decoration: underline;
+}
+
+.link-list a .icon {
+	width: 1em;
+	height: 1em;
+	color: var(--color-muted);
+	transition: transform 0.2s ease;
+}
+
+.link-list a:hover .icon {
+	transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.link-list a .icon {
+		transition: none;
+	}
+
+	.link-list a:hover .icon {
+		transform: none;
+	}
+}
+
+.link-list__handle {
+	color: var(--color-muted);
+	font-size: var(--text-small);
 }
 
 /* Print
@@ -1524,6 +1724,8 @@ main > .section:last-child {
 	}
 
 	.site-header,
+	.site-footer,
+	.cta,
 	.skip-link,
 	.no-print {
 		display: none !important;
