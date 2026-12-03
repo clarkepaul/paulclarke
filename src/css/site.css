@@ -1669,6 +1669,7 @@ main > .section:last-child {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.3em;
+	font-size: var(--text-small);
 	font-weight: 500;
 	text-decoration: none;
 }
