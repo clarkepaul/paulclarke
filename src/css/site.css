@@ -315,6 +315,36 @@ main > .section:last-child {
 	}
 }
 
+/* Page header with the title on the left and a short introduction on the right, as on the Work page.
+   Phones and tablets stack them, with the introduction kept to a reading width. */
+.page-head p {
+	max-width: var(--measure);
+}
+
+@media (min-width: 1024px) {
+	.page-head {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: var(--gutter);
+		align-items: end; /* the introduction finishes level with the last line of the title */
+	}
+
+	.page-head h1 {
+		grid-column: 1 / span 7;
+		margin-bottom: 0;
+	}
+
+	.page-head p {
+		grid-column: 8 / span 5;
+		margin-bottom: 0.4em; /* sits on the title's baseline rather than below its descenders */
+	}
+
+	/* More room between the header and the filters, now the title has no space of its own below */
+	.page-head + .filters {
+		margin-top: var(--space-l);
+	}
+}
+
 /* A section heading with a link on the right, on the same line */
 .section-head {
 	display: flex;
@@ -832,28 +862,32 @@ main > .section:last-child {
 	margin: 0 0 var(--space-xs);
 }
 
-/* Linked cards, such as the Work page case studies: one column, styled like the homepage focus tiles,
-   and the whole card is the link. They work without images; an image can sit above the title later. */
+/* Linked cards, such as the Work page case studies: styled like the homepage focus tiles, and the whole card is the link.
+   One column on phones and tablets, two across on wider screens. Each card has an image panel on top, edge to edge. */
 .cards.cards--link {
 	display: grid;
 	gap: calc(var(--space-s) * 2);
 	margin-bottom: var(--space-l);
 }
 
+/* Two across once each card is wide enough for its title; on tablets they stay one column */
+@media (min-width: 1024px) {
+	.cards.cards--link {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--gutter);
+	}
+}
+
 .card--link {
 	position: relative;
+	display: flex;
+	flex-direction: column;
 	margin: 0;
-	padding: var(--space-m);
+	overflow: hidden; /* clips the image panel to the rounded corners */
 	border: 1px solid transparent;
 	border-radius: var(--radius);
 	background: var(--color-surface);
 	transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-@media (min-width: 768px) {
-	.card--link {
-		padding: var(--space-l);
-	}
 }
 
 .card--link[hidden] {
@@ -887,59 +921,70 @@ main > .section:last-child {
 	border-radius: var(--radius);
 }
 
+/* Text under the image; "Read case study" sits at the foot, so it lines up across a row */
+.card__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	padding: var(--space-m);
+}
+
+@media (min-width: 768px) {
+	.card__body {
+		padding: var(--space-l);
+	}
+}
+
 .card__summary {
 	font-size: var(--text-small);
 }
 
 .card__more {
-	margin: var(--space-m) 0 0;
+	margin: auto 0 0;
+	padding-top: var(--space-m);
 	font-size: var(--text-small); /* matches the links on the focus tiles and .more-link */
 	font-weight: 500;
 }
 
-/* Card thumbnail: a fixed-width white tile, like the logo frames in case studies, so logos read in light and dark mode.
-   On phones it sits above the text; from tablet up it sits to the left. */
+/* Image panel: a logo centred on white, like the logo frames in case studies, so it reads in light and dark mode */
 .card__thumb {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 10rem;
-	aspect-ratio: 1;
-	margin-bottom: var(--space-m);
-	padding: var(--space-s);
-	border-radius: var(--radius);
+	aspect-ratio: 16 / 9;
+	overflow: hidden; /* keeps a tall photo to the panel's shape */
+	padding: var(--space-l) 20%;
 	background: #ffffff;
 }
 
 .card__thumb img {
 	width: 100%;
-	height: auto;
+	max-height: 100%;
+	object-fit: contain;
 }
 
-/* Photos fill the tile, cropped to a square */
+/* Photos fill the panel, cropped */
 .card--photo .card__thumb {
-	overflow: hidden;
 	padding: 0;
 	background: none;
 }
 
 .card--photo .card__thumb img {
 	height: 100%;
+	max-height: none;
 	object-fit: cover;
 }
 
-@media (min-width: 768px) {
-	.card--thumb {
-		display: grid;
-		grid-template-columns: 12rem minmax(0, 1fr);
-		gap: var(--space-l);
-		align-items: start;
-	}
+/* No image yet: the first focus area's icon on the highlighter tint */
+.card__thumb--icon {
+	background: var(--color-mark);
+	color: var(--color-ink);
+}
 
-	.card--thumb .card__thumb {
-		width: 100%;
-		margin-bottom: 0;
-	}
+.card__thumb--icon .icon {
+	width: 3rem;
+	height: 3rem;
+	stroke-width: 1.25;
 }
 
 /* Work page filter: cards glide to their new places, and cards leaving or arriving fade (see js/work-filter.js) */
