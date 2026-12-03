@@ -1,19 +1,31 @@
 ---
-layout: layouts/page.njk
+layout: layouts/base.njk
 permalink: /contact.html
 navKey: contact
 title: Contact — Paul Clarke
 description: How to get in touch with Paul Clarke.
 hasEmail: true
 ---
-<h1>Let's talk</h1>
-<p>I'd love to hear from you. Whether you're hiring for a design leadership role, building a design system, or just want to swap notes on design and AI, drop me a line.</p>
-<p class="label">Email: <span data-email>2paulclarke [at] gmail [dot] com</span></p>
-<p>I also take on the odd freelance project outside my day job, so if you have something interesting in mind, tell me about it.</p>
-
-<h2>Or find me here</h2>
-<ul class="link-list">
-	{%- for item in social %}
-	<li>{{ item.label }}: <a href="{{ item.url }}">{{ item.handle }}</a></li>
-	{%- endfor %}
-</ul>
+{#- Wide like the Work page: the message and email button on the left, other places to find Paul in a box on the right. -#}
+<section class="section">
+	<div class="section__inner section__inner--wide contact">
+		<div class="contact__main">
+			<h1>Let's talk</h1>
+			<p>I'd love to hear from you. Whether you're hiring for a design leadership role, building a design system, or just want to swap notes on design and AI, drop me a line.</p>
+			{#- js/email.js fills in the address and the mailto link; until then the button shows the "[at] [dot]" text -#}
+			<p class="contact__email"><a class="button button--primary" data-email-link>{% icon "mail" %}<span data-email-text>2paulclarke [at] gmail [dot] com</span></a></p>
+			<p>I'm also open to the odd freelance project, so if you have something interesting in mind, tell me about it.</p>
+		</div>
+		<aside class="contact__elsewhere" aria-labelledby="elsewhere-heading">
+			<h2 class="label" id="elsewhere-heading">Or find me here</h2>
+			<ul class="link-list" role="list">
+				{%- for item in social %}
+				<li>
+					<a href="{{ item.url }}">{{ item.label }}{% icon "arrow-up-right" %}<span class="visually-hidden"> (external site)</span></a>
+					<span class="link-list__handle">{{ item.handle }}</span>
+				</li>
+				{%- endfor %}
+			</ul>
+		</aside>
+	</div>
+</section>

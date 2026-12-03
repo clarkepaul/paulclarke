@@ -1601,14 +1601,107 @@ main > .section:last-child {
 	white-space: nowrap;
 }
 
-/* Contact links */
+/* Contact page: the message and email button on the left (columns 1 to 7), a box of other places to find Paul on the right
+   (columns 9 to 12), level with the title. Phones and tablets stack them. */
+.contact__main > p {
+	max-width: var(--measure);
+	text-wrap: pretty; /* no single word left on the last line */
+}
+
+.contact__email {
+	margin-block: var(--space-l);
+}
+
+.contact__elsewhere {
+	margin-top: var(--space-xl);
+	padding: var(--space-s) var(--space-m) var(--space-xs);
+	border-radius: var(--radius);
+	/* A touch of the text colour in the page colour: slightly darker in light mode, slightly lighter in dark mode */
+	background: color-mix(in srgb, var(--color-ink) 4%, var(--color-page));
+}
+
+/* Overrides the space above section headings (.section h2), so the label sits near the top of the box */
+.section .contact__elsewhere h2.label {
+	margin: var(--space-xs) 0;
+}
+
+@media (min-width: 1024px) {
+	.contact {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: var(--gutter);
+		align-items: start;
+	}
+
+	.contact__main {
+		grid-column: 1 / span 7;
+	}
+
+	.contact__elsewhere {
+		grid-column: 9 / span 4;
+		margin-top: 0;
+	}
+}
+
+/* Contact links: one per row, divided by light rules. The service name is the link, with an arrow for an external site;
+   the handle sits small and muted on the right. */
 .link-list {
+	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
 .link-list li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0 var(--space-s);
 	margin: 0;
+	padding-block: var(--space-s);
+}
+
+.link-list li + li {
+	border-top: 1px solid var(--color-rule);
+}
+
+.link-list a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3em;
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.link-list a:hover {
+	color: var(--color-ink);
+	text-decoration: underline;
+}
+
+.link-list a .icon {
+	width: 1em;
+	height: 1em;
+	color: var(--color-muted);
+	transition: transform 0.2s ease;
+}
+
+.link-list a:hover .icon {
+	transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.link-list a .icon {
+		transition: none;
+	}
+
+	.link-list a:hover .icon {
+		transform: none;
+	}
+}
+
+.link-list__handle {
+	color: var(--color-muted);
+	font-size: var(--text-small);
 }
 
 /* Print
