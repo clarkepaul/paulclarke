@@ -591,7 +591,10 @@ main > .section:last-child {
 	gap: var(--space-xs) var(--space-l);
 	min-height: var(--header-height);
 	padding: var(--space-s) var(--gutter);
-	background: var(--color-page);
+	/* The page colour at 85% with a blur, so content scrolling underneath shows through softly */
+	background: color-mix(in srgb, var(--color-page) 85%, transparent);
+	-webkit-backdrop-filter: blur(16px);
+	backdrop-filter: blur(16px);
 	font-family: var(--font-sans);
 }
 
