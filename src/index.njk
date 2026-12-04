@@ -79,15 +79,11 @@ hasEmail: true
 </section>
 
 <section class="section section--spacious cta" aria-labelledby="lets-talk">
-	<div class="section__inner section__inner--wide split">
-		<div class="split__heading">
-			<p class="eyebrow">Let’s talk</p>
-			<h2 class="section-title" id="lets-talk">Got a role, a project or a question?</h2>
-		</div>
-		<div class="split__body">
-			<p>Whether you’re hiring for a design leadership role, building a design system, or just want to swap notes on design and AI, drop me a line. I’m also open to the odd freelance project.</p>
-			{#- js/email.js turns this into a mailto link showing the address; without JavaScript it goes to the Contact page -#}
-			<p class="cta__actions"><a class="button button--primary" href="/contact.html" data-email-link>{% icon "mail" %}<span data-email-text>Get in touch</span></a></p>
-		</div>
+	<div class="section__inner section__inner--wide cta__inner">
+		<p class="eyebrow cta__eyebrow">Let’s talk</p>
+		<h2 class="section-title cta__title" id="lets-talk">Got a role, a project or a question?</h2>
+		<p class="cta__text">Whether you’re hiring for a design leadership role, building a design system, or just want to swap notes on design and AI, drop me a line. I’m also open to the odd freelance project.</p>
+		{#- js/email.js turns this into a mailto link showing the address; without JavaScript it goes to the Contact page -#}
+		<p class="cta__actions"><a class="button button--primary" href="/contact.html" data-email-link>{% icon "mail" %}<span data-email-text>Get in touch</span></a></p>
 	</div>
 </section>
