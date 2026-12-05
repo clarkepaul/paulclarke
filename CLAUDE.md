@@ -41,7 +41,7 @@ Guidance for Claude when working on paulclarke.nz, Paul Clarke's portfolio, rés
 - Homepage quotes (a "What people say on LinkedIn" eyebrow and the serif title "From people I’ve led and worked alongside"): LinkedIn recommendations in `src/_data/testimonials.json` (quote, name, role, org), trimmed with "…". They are open serif text (Fraunces) with a large quote mark in the highlight colour hanging in the indent beside the first line; the name, then smaller role and organisation, sit at the foot so names line up across the row. Quotes name the person, an exception to crediting collaborators by role. Ask each person before their quote goes live.
 - Focus areas: Brand, Experience, Strategy and Systems, defined in `src/_data/focusAreas.json` (label, Lucide icon, one-line text). They drive the homepage tiles and the Work page filters, and each tile links to `/work.html?focus=<key>`. Choose icons that are symmetrical and fill their space; compass and blocks were swapped out because they looked small or off centre.
 - Navigation marks hover and the current page with a short line in the highlight colour that grows from the left; the current page label is also darker, so colour is not the only signal.
-- The Paul Clarke mark is in `src/_includes/partials/mark.njk` (header, drawn in the text colour) and `src/favicons/`. The artwork includes deliberate space around it and sits slightly low so it looks centred. Regenerate the PNG and ICO favicons from `src/favicons/favicon.svg` if the mark changes.
+- The Paul Clarke mark (December 2026: a P and a C as interlocking rings, the same when turned upside down) is in `src/_includes/partials/mark.njk` (header, drawn in the text colour) and `src/favicons/favicon.svg`. It is one 66 × 66 path in a 76 × 76 view box, so it has a little space around it. If the mark changes, update both files and run `npm run favicons` to rebuild the PNG and ICO favicons (large icons put the mark on the page colour). At 16 pixels the rings blur together; a simpler small version may help later.
 - The email address must never appear as plain text in the HTML. `src/js/email.js` builds it in the browser from `data-email` elements, with "[at] [dot]" text as the fallback.
 
 ## Case studies
@@ -67,7 +67,7 @@ Guidance for Claude when working on paulclarke.nz, Paul Clarke's portfolio, rés
 
 ## Open items
 
-- **Personal brand.** The header lockup (mark, name and "Head of Design") is a temporary fix. Paul plans to rework the brand later; regenerate the favicons if the mark changes.
+- **Personal brand.** The new mark arrived in December 2026. The rest of the header lockup (name and "Head of Design") may change as the brand develops; run `npm run favicons` if the mark changes again.
 
 - **Leaving Totara.** Paul's official end date is January 2027 (gardening leave from late November 2026). `totaraEnd` in `src/_data/site.json` holds it and is used only on the Résumé and CV. The homepage hero introduction and About page say "Until recently" so nothing reads as future-dated. "Head of Design" sits under the name in the header.
 - **Brand work.** The Silverstripe brand case study is live. Paul will add more brand work over time, and plans a motion graphic of the brand creation process and cleaner process sheets from Figma to replace the current construction image. The company logo version Paul designed alone, between the second and current versions, is not shown because there is no artwork for it yet.
