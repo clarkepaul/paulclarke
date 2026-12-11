@@ -940,6 +940,42 @@ main > .section:last-child {
 	}
 }
 
+/* Hero motion, after the example Paul liked: on load the portrait fades in and rises, then the text
+   follows in a short stagger. On scroll the portrait moves a little faster than the page
+   (--hero-shift, set by js/hero-motion.js, from tablet up), so it sits on its own layer. None of it under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+	.hero__image {
+		animation: hero-rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+		--hero-rise: 3rem;
+	}
+
+	.hero__text > * {
+		animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+		--hero-rise: 0.75rem;
+	}
+
+	.hero__status { animation-delay: 0.15s; }
+	.hero__text h1 { animation-delay: 0.25s; }
+	.hero__intro { animation-delay: 0.4s; }
+	.hero__actions { animation-delay: 0.5s; }
+}
+
+/* The scroll shift only from tablet up, where the portrait sits beside the text. On phones it is
+   stacked under the buttons and would slide into them. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+	.hero__image img {
+		transform: translateY(var(--hero-shift, 0px));
+		will-change: transform;
+	}
+}
+
+@keyframes hero-rise {
+	from {
+		opacity: 0;
+		transform: translateY(var(--hero-rise));
+	}
+}
+
 /* Short and small text keeps tighter lines than reading text, so it holds together as a block */
 .card__summary,
 .focus-tile p,
