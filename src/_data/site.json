@@ -1,7 +1,7 @@
 {
 	"name": "Paul Clarke",
 	"url": "https://paulclarke.nz",
-	"analyticsId": "G-PQ7V101BTR",
+	"cloudflareToken": "09f80ff80b664dd88c21422c4497fbfc",
 	"totaraEnd": "January 2027",
 	"nav": [
 		{ "key": "work", "url": "/work.html", "label": "Work" },
