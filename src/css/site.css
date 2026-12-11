@@ -804,6 +804,18 @@ main > .section:last-child {
 	padding-inline: 0.06em;
 }
 
+/* The same highlighter stroke on a phrase in running text, such as the note that more work is on its way.
+   Medium weight in the text colour, so it stands out without reading as a link or a banner. */
+.highlighter {
+	color: var(--color-ink);
+	font-weight: 500;
+	background-color: transparent;
+	background-image: linear-gradient(transparent 55%, var(--color-mark) 55%, var(--color-mark) 95%, transparent 95%);
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	padding-inline: 0.1em;
+}
+
 .hero__image {
 	position: relative;
 	align-self: start;
