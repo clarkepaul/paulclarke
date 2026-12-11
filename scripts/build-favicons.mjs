@@ -4,18 +4,23 @@ import { chromium } from 'playwright';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const dir = 'src/favicons/';
-const d = readFileSync(dir + 'favicon.svg', 'utf8').match(/<path d="([^"]+)"/)[1];
+const source = readFileSync(dir + 'favicon.svg', 'utf8');
+const d = source.match(/<path d="([^"]+)"/)[1];
+// The view box in favicon.svg sets the space around the artwork for small icons
+const viewBox = source.match(/viewBox="([^"]+)"/)[1];
+const [x, , width] = viewBox.split(/\s+/).map(Number);
+const size = width + 2 * x; // the artwork itself, without the space around it
 const ink = '#202a24';
 const page = '#f8f4ed';
 
-// The mark is 66 × 66. Small icons give it a little space; large icons sit it on the page colour
-// with room for the rounded masks that phones apply.
+// Small icons use the view box from favicon.svg. Large icons sit the artwork on the page colour at 60% of
+// the icon, with room for the rounded masks that phones apply.
 const art = (box, background) =>
 	`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" width="100%" height="100%">` +
 	(background ? `<rect x="-100" y="-100" width="300" height="300" fill="${background}"/>` : '') +
 	`<path fill="${ink}" d="${d}"/></svg>`;
-const small = art('-5 -5 76 76');
-const large = art('-22 -22 110 110', page);
+const small = art(viewBox);
+const large = art(`${-size / 3} ${-size / 3} ${(size * 5) / 3} ${(size * 5) / 3}`, page);
 
 const icons = [
 	['favicon-16x16.png', 16, small],
