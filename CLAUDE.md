@@ -6,6 +6,7 @@ Guidance for Claude when working on paulclarke.nz, Paul Clarke's portfolio, rés
 
 - One repository holds the portfolio and the résumé. The Résumé page (`src/resume.njk`, styled by `src/css/resume.css`) is the source of the downloadable CV, `src/Paul-Clarke-CV.pdf`.
 - Eleventy 3 static site. Source in `src/`, output in `_site/`. Pushing to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`. The custom domain is set by `CNAME`.
+- Analytics: Cloudflare Web Analytics (December 2026), chosen over Google Analytics because it sets no cookies, so the site needs no consent banner. The beacon in `base.njk` loads only when `cloudflareToken` in `src/_data/site.json` is set. It counts visits, pages and referrers, not CV downloads or email clicks.
 - Purpose: support applications for Head of Design and design leadership roles. The site presents Paul as multidisciplinary (brand, experience, strategy and systems), not only as a design systems specialist. Tailor detail for a specific job in the cover letter rather than reshaping the site around one role.
 
 ## How Paul likes to work
