@@ -621,6 +621,10 @@ main > .section:last-child {
 	gap: 0.2em;
 }
 
+.site-header__title {
+	font-weight: 500;
+}
+
 .site-header__role {
 	color: var(--color-muted);
 	font-family: var(--font-mono);
