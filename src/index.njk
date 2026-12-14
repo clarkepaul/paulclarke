@@ -9,8 +9,14 @@ hasEmail: true
 <section class="hero">
 	<div class="hero__text">
 		<p class="label hero__status"><span class="status-dot" aria-hidden="true"></span><span>Open to a new role</span> <span><span class="hero__status-sep" aria-hidden="true">/</span> Aotearoa New Zealand</span></p>
-		<h1>I shape <em class="hero__mark">experiences</em> and <em class="hero__mark">brands</em>, and build teams and systems that <em class="hero__mark">scale</em></h1>
-		<p class="hero__intro">A multidisciplinary design leader combining strategic thinking with creative expertise. Until recently I led design across Totara’s learning platform. I’m looking for my next role, and would love to hear from you.</p>
+		{#- The heading reads "I shape brands & experiences", then after a pause swaps its words to "I build teams & systems that scale" (js/hero-motion.js), once.
+		    Screen readers get the whole sentence; under reduced motion it shows whole, without the swap. #}
+		<h1 class="hero__heading">
+			<span class="visually-hidden">I shape brands and experiences, and build teams and systems that scale</span>
+			<span class="hero__swap" aria-hidden="true">I <span class="hero__slot"><span>shape</span><span>build</span></span> <span class="hero__slot"><span><em class="hero__mark">brands</em></span><span><em class="hero__mark">teams</em></span></span><br>&amp; <span class="hero__slot"><span><em class="hero__mark">experiences</em></span><span><em class="hero__mark">systems</em></span></span><span class="hero__slot hero__slot--grow"><span>&#8203;</span><span>&nbsp;that <em class="hero__mark">scale</em></span></span></span>
+			<span class="hero__whole" aria-hidden="true">I shape <em class="hero__mark">brands</em> &amp; <em class="hero__mark">experiences</em>, and build <em class="hero__mark">teams</em> &amp; <em class="hero__mark">systems</em> that <em class="hero__mark">scale</em></span>
+		</h1>
+		<p class="hero__intro">Until recently I led design across Totara’s learning platform. Before that, more than ten years designing websites and products at Silverstripe.</p>
 		<p class="hero__actions">
 			<a class="button button--primary" href="/contact.html">Start a conversation {% icon "arrow-right" %}</a>
 			<a class="button button--secondary" href="/work.html">See my work</a>
