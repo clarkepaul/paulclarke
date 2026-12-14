@@ -794,6 +794,71 @@ main > .section:last-child {
 }
 
 
+/* Hero heading word swap: each slot stacks two words in one grid cell, so it is as wide as the longer
+   word and the heading never changes size. js/hero-motion.js adds .is-swapped once, after a pause: the
+   first words slide up and out of view while the second rise into place, one slot after another. The
+   clip-path hides the words above and below the line but leaves room for italics and the highlighter. */
+.hero__slot {
+	display: inline-grid;
+	width: var(--slot-from, auto); /* the script sets each word's width, so a slot can ease from one to the other */
+	clip-path: inset(-0.05em -0.3em -0.12em -0.3em);
+	transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* "that scale" only joins the second version, so its slot starts with no width rather than holding
+   the space, which on phones would push the first version onto a third line */
+.hero__slot--grow {
+	width: var(--slot-from, 0px);
+}
+
+.is-swapped .hero__slot {
+	width: var(--slot-to, auto);
+}
+
+.hero__slot > span {
+	grid-area: 1 / 1;
+	justify-self: start;
+	white-space: nowrap;
+	transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+}
+
+.hero__slot > span + span,
+.is-swapped .hero__slot > span:first-child {
+	opacity: 0;
+	transform: translateY(110%);
+}
+
+.is-swapped .hero__slot > span:first-child {
+	transform: translateY(-110%);
+}
+
+.is-swapped .hero__slot > span + span {
+	opacity: 1;
+	transform: none;
+}
+
+.hero__slot:nth-child(2),
+.hero__slot:nth-child(2) > span { transition-delay: 0.08s; }
+.hero__slot:nth-child(4),
+.hero__slot:nth-child(4) > span { transition-delay: 0.16s; }
+.hero__slot:nth-child(5),
+.hero__slot:nth-child(5) > span { transition-delay: 0.24s; }
+
+/* The whole sentence, shown instead of the swap under reduced motion */
+.hero__whole {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hero__swap {
+		display: none;
+	}
+
+	.hero__whole {
+		display: inline;
+	}
+}
+
 /* Key words in the hero: a highlighter stroke behind the lower part of the word, in a tint of the
    highlight colour. Upright and the same colour as the heading, so it does not read as a link. */
 .hero__mark {
@@ -816,14 +881,39 @@ main > .section:last-child {
 	padding-inline: 0.1em;
 }
 
+/* The hero's green shape runs past the window's right edge; clip it there so the page never scrolls
+   sideways. clip, unlike hidden, leaves the sticky header working. */
+.home {
+	overflow-x: clip;
+}
+
+/* Portrait: a cut-out photo standing on a green shape. The shape is rounded on the left and runs off the
+   right edge of the window, past the page's maximum width; its gradient is the light-mode highlight
+   green mixed with the page colour, kept the same in dark mode. The head rises above the shape; the photo is cut off at
+   the shape's lower edge (clip-path clips only the bottom, so the head and the bleed stay visible). */
 .hero__image {
+	--hero-bleed: calc(var(--gutter) + max(0px, (100vw - var(--page-max)) / 2));
 	position: relative;
-	align-self: start;
+	align-self: end;
+	display: flex;
+	justify-content: center;
+	clip-path: inset(-100vh -100vw 0 -100vw);
+}
+
+.hero__shape {
+	position: absolute;
+	inset: 13% calc(-1 * var(--hero-bleed)) 0 0;
+	border-radius: 999px 0 0 999px;
+	/* The light-mode greens in both themes: the cut-out photo only blends into the light sage */
+	background: linear-gradient(125deg, #b3be82, #d3d7b4 40%, #99aa5a);
 }
 
 .hero__image img {
+	position: relative;
 	display: block;
-	border-radius: var(--radius);
+	width: 60%;
+	margin-left: 12%; /* a little right of centre, clear of the rounded end */
+	transform: translateY(1px); /* 1px lower, so the photo's lower edge never shows as a faint line above the shape's edge */
 }
 
 /* Availability above the hero heading: a dot in the highlight colour, then the status in the label style */
@@ -929,7 +1019,7 @@ main > .section:last-child {
 	}
 
 	.hero__image {
-		grid-column: 9 / span 4;
+		grid-column: 8 / span 5;
 		grid-row: 1;
 	}
 }
@@ -963,8 +1053,11 @@ main > .section:last-child {
 /* The scroll shift only from tablet up, where the portrait sits beside the text. On phones it is
    stacked under the buttons and would slide into them. */
 @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+	/* The photo sinks slightly into the shape as the page scrolls (the opposite of --hero-shift, at a
+	   quarter of its rate: about 25px over a full screen), so its cut-off lower edge stays hidden
+	   behind the shape's edge. A full-rate sink was too much. */
 	.hero__image img {
-		transform: translateY(var(--hero-shift, 0px));
+		transform: translateY(calc(1px - 0.25 * var(--hero-shift, 0px)));
 		will-change: transform;
 	}
 }
