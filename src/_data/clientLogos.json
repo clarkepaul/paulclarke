@@ -1,0 +1,10 @@
+[
+	{ "key": "totara", "name": "Totara", "height": 28 },
+	{ "key": "westpac", "name": "Westpac", "height": 22 },
+	{ "key": "metlink", "name": "Metlink", "height": 34 },
+	{ "key": "education", "name": "Ministry of Education", "height": 28 },
+	{ "key": "silverstripe", "name": "Silverstripe", "height": 26 },
+	{ "key": "hqsc", "name": "Health Quality & Safety Commission", "height": 38 },
+	{ "key": "ea", "name": "Electricity Authority", "height": 38 },
+	{ "key": "rnzcgp", "name": "Royal New Zealand College of General Practitioners", "height": 48 }
+]

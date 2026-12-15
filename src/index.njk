@@ -28,20 +28,33 @@ hasEmail: true
 	</div>
 </section>
 
-{#- The homepage uses the full 12-column grid, like the hero. Other pages keep the centred column for now. #}
-<section class="section section--spacious" aria-labelledby="about-heading">
-	<div class="section__inner section__inner--wide split">
-		<div class="split__heading">
-			<p class="eyebrow">How I got here</p>
-			<h2 class="section-title" id="about-heading">Designer, leader, maker</h2>
-			<p><a class="more-link" href="/about.html">More about me {% icon "arrow-right" %}</a></p>
+{#- Organisations Paul has designed for, from the earlier work page. Logos are inline SVG in one colour
+    (_includes/logos, listed in _data/clientLogos.json with a height for each, to balance their sizes).
+    Each item names the organisation for screen readers; the logo itself is hidden from them. #}
+<section class="section logo-bar" aria-labelledby="clients-heading">
+	<div class="section__inner section__inner--wide">
+		<h2 id="clients-heading">Organisations I’ve designed for</h2>
+		<ul class="logo-bar__list" role="list">
+			{%- for logo in clientLogos %}
+			<li style="--logo-height: {{ logo.height }}px"><span class="visually-hidden">{{ logo.name }}</span>{% include "logos/" + logo.key + ".svg" %}</li>
+			{%- endfor %}
+		</ul>
+	</div>
+</section>
+
+{#- The homepage uses the full 12-column grid, like the hero. Other pages keep the centred column for now.
+    Selected work: the first four case studies by their `order`, as the same cards as the Work page. #}
+<section class="section section--spacious" aria-labelledby="work-heading">
+	<div class="section__inner section__inner--wide">
+		<p class="eyebrow">Selected work</p>
+		<div class="section-head section-head--title">
+			<h2 class="section-title" id="work-heading">From brand to systems</h2>
+			<p><a class="more-link" href="/work.html">All case studies {% icon "arrow-right" %}</a></p>
 		</div>
-		<div class="split__body">
-			<p>Over the years my work has ranged from brand, print and marketing to websites, products and services, and from user research to product strategy.</p>
-			<p>At <a href="https://www.totara.com/">Totara</a>, my work covered UX strategy, design systems, accessibility and the move to an AI-first design practice.</p>
-			<p>Before Totara, I spent more than ten years at <a href="https://www.silverstripe.com/">Silverstripe</a>, designing and building bespoke websites, leading UX for the open-source CMS and Silverstripe Cloud, and helping build the all-of-government Common Web Platform.</p>
-			<p>Outside work I have a family to entertain and wrangle, a retro bus we use as a family motorhome, and a garden to tend.</p>
-		</div>
+		{%- set cardHeading = "h3" %}
+		{%- set cardLimit = 4 %}
+		{%- set cardClass = "cards--compact" %}
+		{% include "partials/work-cards.njk" %}
 	</div>
 </section>
 

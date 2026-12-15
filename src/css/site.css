@@ -304,12 +304,7 @@ main > .section:last-child {
 	margin-top: calc(var(--space-xl) * 1.5);
 }
 
-/* Heading on the left, text on the right ending in line with the hero portrait */
-.split__heading h2 {
-	margin-bottom: var(--space-xs);
-}
-
-/* Small label above a section title, such as "How I got here" */
+/* Small label above a section title, such as "Selected work" */
 .eyebrow {
 	margin: 0 0 var(--space-xs);
 	color: var(--color-muted);
@@ -409,36 +404,6 @@ main > .section:last-child {
 /* With an eyebrow label above, the title row sits close under it */
 .eyebrow + .section-head--title {
 	margin-top: 0;
-}
-
-@media (min-width: 768px) {
-	.split {
-		display: grid;
-		grid-template-columns: repeat(12, 1fr);
-		column-gap: 0;
-	}
-
-	.split__heading {
-		grid-column: 1 / span 4;
-		padding-right: var(--gutter); /* keeps a large title clear of the text beside it */
-	}
-
-	/* Level with the first line of the text: no top margin, and nudged down to share its line */
-	.section .split__heading h2:not(.card__title):not(.section-title),
-	.split__heading .eyebrow {
-		margin-top: 0;
-		padding-top: 0.2em;
-	}
-
-	.split__body {
-		grid-column: 5 / span 8;
-	}
-}
-
-@media (min-width: 1024px) {
-	.split__body {
-		grid-column: 6 / span 7;
-	}
 }
 
 /* Call to action at the foot of a page, such as "Want the longer story?", set off by a light rule above */
@@ -1113,6 +1078,63 @@ main > .section:last-child {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--gutter);
 	}
+}
+
+/* Logo bar under the homepage hero: organisations Paul has designed for, in one muted colour that
+   follows the theme. Each logo has its own height (set in _data/clientLogos.json) so they look
+   about the same size. They wrap onto more rows on smaller screens. */
+.logo-bar h2 {
+	margin-bottom: var(--space-m);
+}
+
+.logo-bar__list {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center; /* rows that wrap stay centred */
+	gap: var(--space-m) 2rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	color: var(--color-muted);
+}
+
+.logo-bar__logo {
+	display: block;
+	width: auto;
+	height: calc(var(--logo-height, 28px) * 0.85);
+}
+
+@media (min-width: 768px) {
+	.logo-bar__logo {
+		height: var(--logo-height, 28px);
+	}
+}
+
+/* Wide enough for all eight in one row: spread them across the full width */
+@media (min-width: 1400px) {
+	.logo-bar__list {
+		justify-content: space-between;
+	}
+}
+
+/* Compact cards on the homepage: two across from tablet, four across on wide screens, with smaller titles */
+@media (min-width: 768px) {
+	.cards.cards--compact {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--gutter);
+	}
+}
+
+@media (min-width: 1200px) {
+	.cards.cards--compact {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+.cards--compact .card__title {
+	font-size: 1.333rem; /* 24px */
+	line-height: 1.25;
 }
 
 .card--link {
