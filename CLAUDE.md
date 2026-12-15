@@ -21,6 +21,7 @@ Guidance for Claude when working on paulclarke.nz, Paul Clarke's portfolio, rés
 
 - Plain British English, short sentences, active voice. Spell out acronyms and organisation names.
 - Match the surrounding copy. Most pages avoid contractions; the Contact page and homepage introduction are deliberately more conversational.
+- Dashes: in running text, prefer a comma, colon or full stop. Where a dash reads better, use a spaced en dash ( – ), with a non-breaking space before it (`&nbsp;–`) so a line never starts with it; no unspaced em dashes. Ranges are written out ("2016 to 2022"). The em dash is kept only as the separator in page titles ("About — Paul Clarke") and before a quote's attribution.
 - No internal identifiers on the site: no ticket numbers, branch names, repository paths or package names.
 - Case studies are written from public-safe information. Do not add confidential employer detail, and flag anything that may need the former employer's clearance.
 - Do not invent facts, dates, outcomes or metrics. Mark anything unconfirmed and ask.
