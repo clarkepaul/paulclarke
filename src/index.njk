@@ -42,22 +42,6 @@ hasEmail: true
 	</div>
 </section>
 
-{#- The homepage uses the full 12-column grid, like the hero. Other pages keep the centred column for now.
-    Selected work: the first four case studies by their `order`, as the same cards as the Work page. #}
-<section class="section section--spacious" aria-labelledby="work-heading">
-	<div class="section__inner section__inner--wide">
-		<p class="eyebrow">Selected work</p>
-		<div class="section-head section-head--title">
-			<h2 class="section-title" id="work-heading">From brand to systems</h2>
-			<p><a class="more-link" href="/work.html">All case studies {% icon "arrow-right" %}</a></p>
-		</div>
-		{%- set cardHeading = "h3" %}
-		{%- set cardLimit = 4 %}
-		{%- set cardClass = "cards--compact" %}
-		{% include "partials/work-cards.njk" %}
-	</div>
-</section>
-
 <section class="section" aria-labelledby="focus-heading">
 	<div class="section__inner section__inner--wide">
 		<p class="eyebrow">Focus areas</p>
