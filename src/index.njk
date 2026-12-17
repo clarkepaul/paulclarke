@@ -30,15 +30,20 @@ hasEmail: true
 
 {#- Organisations Paul has designed for, from the earlier work page. Logos are inline SVG in one colour
     (_includes/logos, listed in _data/clientLogos.json with a height for each, to balance their sizes).
-    Each item names the organisation for screen readers; the logo itself is hidden from them. #}
-<section class="section logo-bar" aria-labelledby="clients-heading">
+    Each item names the organisation for screen readers; the logo itself is hidden from them.
+    js/logo-bar.js shows a few at a time and flips them in turn, with a pause button; without it, all eight show. #}
+<section class="section logo-bar" aria-labelledby="clients-heading" data-logo-bar>
 	<div class="section__inner section__inner--wide">
-		<h2 id="clients-heading">Organisations I’ve designed for</h2>
+		<div class="logo-bar__head">
+			<h2 id="clients-heading">Organisations I’ve designed for</h2>
+			<button type="button" class="logo-bar__toggle" data-logo-toggle hidden><span class="visually-hidden" data-toggle-label>Pause logos</span>{% icon "pause", "logo-bar__pause" %}{% icon "play", "logo-bar__play" %}</button>
+		</div>
 		<ul class="logo-bar__list" role="list">
 			{%- for logo in clientLogos %}
 			<li style="--logo-height: {{ logo.height }}px"><span class="visually-hidden">{{ logo.name }}</span>{% include "logos/" + logo.key + ".svg" %}</li>
 			{%- endfor %}
 		</ul>
+		<div class="logo-bar__slots" aria-hidden="true" data-logo-slots></div>
 	</div>
 </section>
 
@@ -93,3 +98,4 @@ hasEmail: true
 </section>
 
 <script src="/js/hero-motion.js"></script>
+<script src="/js/logo-bar.js"></script>
