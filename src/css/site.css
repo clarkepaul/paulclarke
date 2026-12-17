@@ -304,12 +304,7 @@ main > .section:last-child {
 	margin-top: calc(var(--space-xl) * 1.5);
 }
 
-/* Heading on the left, text on the right ending in line with the hero portrait */
-.split__heading h2 {
-	margin-bottom: var(--space-xs);
-}
-
-/* Small label above a section title, such as "How I got here" */
+/* Small label above a section title, such as "Focus areas" */
 .eyebrow {
 	margin: 0 0 var(--space-xs);
 	color: var(--color-muted);
@@ -409,36 +404,6 @@ main > .section:last-child {
 /* With an eyebrow label above, the title row sits close under it */
 .eyebrow + .section-head--title {
 	margin-top: 0;
-}
-
-@media (min-width: 768px) {
-	.split {
-		display: grid;
-		grid-template-columns: repeat(12, 1fr);
-		column-gap: 0;
-	}
-
-	.split__heading {
-		grid-column: 1 / span 4;
-		padding-right: var(--gutter); /* keeps a large title clear of the text beside it */
-	}
-
-	/* Level with the first line of the text: no top margin, and nudged down to share its line */
-	.section .split__heading h2:not(.card__title):not(.section-title),
-	.split__heading .eyebrow {
-		margin-top: 0;
-		padding-top: 0.2em;
-	}
-
-	.split__body {
-		grid-column: 5 / span 8;
-	}
-}
-
-@media (min-width: 1024px) {
-	.split__body {
-		grid-column: 6 / span 7;
-	}
 }
 
 /* Call to action at the foot of a page, such as "Want the longer story?", set off by a light rule above */
@@ -1112,6 +1077,144 @@ main > .section:last-child {
 	.cards.cards--link {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--gutter);
+	}
+}
+
+/* Logo bar under the homepage hero: organisations Paul has designed for, in one muted colour that
+   follows the theme. Each logo has its own height (set in _data/clientLogos.json) so they look
+   about the same size. They wrap onto more rows on smaller screens. */
+.logo-bar__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-s);
+	margin-bottom: var(--space-m);
+}
+
+.logo-bar__head h2 {
+	margin: 0;
+}
+
+.logo-bar__list {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center; /* rows that wrap stay centred */
+	gap: var(--space-m) 2rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	color: var(--color-muted);
+}
+
+.logo-bar__logo {
+	display: block;
+	width: auto;
+	height: calc(var(--logo-height, 28px) * 0.85);
+}
+
+@media (min-width: 768px) {
+	.logo-bar__logo {
+		height: var(--logo-height, 28px);
+	}
+}
+
+/* Wide enough for all eight in one row: spread them across the full width */
+@media (min-width: 1400px) {
+	.logo-bar__list {
+		justify-content: space-between;
+	}
+}
+
+/* With JavaScript (js/logo-bar.js), a few logos show at a time: two on phones, three on tablets,
+   four from 1024px. Every few seconds each slot flips, left to right, to a logo not in view.
+   The list above stays for screen readers. Under reduced motion all eight show, as above. */
+.logo-bar__slots {
+	display: none;
+}
+
+.logo-bar.is-rotating .logo-bar__slots {
+	display: grid;
+	grid-template-columns: repeat(var(--slots, 4), minmax(0, 1fr));
+	gap: var(--gutter);
+	height: calc(48px * 0.85); /* the tallest logo, so the row never changes height */
+	color: var(--color-muted);
+}
+
+.logo-bar__slot {
+	display: grid;
+	place-items: center;
+	min-width: 0;
+	perspective: 400px;
+}
+
+.logo-bar__face {
+	display: flex;
+	grid-area: 1 / 1;
+	align-items: center;
+	justify-content: center;
+	max-width: 100%;
+	backface-visibility: hidden;
+	transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.6s ease;
+}
+
+.logo-bar__face .logo-bar__logo {
+	max-width: 100%;
+}
+
+/* The next logo waits tipped back below; the outgoing one tips away over the top */
+.logo-bar__face.is-below {
+	opacity: 0;
+	transform: rotateX(-90deg);
+	transition: none;
+}
+
+.logo-bar__face.is-out {
+	opacity: 0;
+	transform: rotateX(90deg);
+}
+
+.logo-bar__toggle {
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 1px solid var(--color-rule);
+	border-radius: 50%;
+	background: transparent;
+	color: var(--color-muted);
+	cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.logo-bar__toggle[hidden] {
+	display: none;
+}
+
+.logo-bar__toggle:hover {
+	background: var(--color-mark);
+	color: var(--color-ink);
+}
+
+.logo-bar__toggle .icon {
+	width: 14px;
+	height: 14px;
+}
+
+.logo-bar__play,
+.logo-bar.is-paused .logo-bar__pause {
+	display: none;
+}
+
+.logo-bar.is-paused .logo-bar__play {
+	display: inline-block;
+}
+
+@media (min-width: 768px) {
+	.logo-bar.is-rotating .logo-bar__slots {
+		height: 48px;
 	}
 }
 

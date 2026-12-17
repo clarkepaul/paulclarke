@@ -16,10 +16,10 @@ hasEmail: true
 			<span class="hero__swap" aria-hidden="true">I <span class="hero__slot"><span>shape</span><span>build</span></span> <span class="hero__slot"><span><em class="hero__mark">brands</em></span><span><em class="hero__mark">teams</em></span></span><br>&amp; <span class="hero__slot"><span><em class="hero__mark">experiences</em></span><span><em class="hero__mark">systems</em></span></span><span class="hero__slot hero__slot--grow"><span>&#8203;</span><span>&nbsp;that <em class="hero__mark">scale</em></span></span></span>
 			<span class="hero__whole" aria-hidden="true">I shape <em class="hero__mark">brands</em> &amp; <em class="hero__mark">experiences</em>, and build <em class="hero__mark">teams</em> &amp; <em class="hero__mark">systems</em> that <em class="hero__mark">scale</em></span>
 		</h1>
-		<p class="hero__intro">Until recently I led design across Totara’s learning platform. Before that, more than ten years designing websites and products at Silverstripe.</p>
+		<p class="hero__intro">Multidisciplinary design leader blending strategy and creativity. Most recently, I led design for Totara’s learning platform. Open to my next opportunity&nbsp;– let’s connect.</p>
 		<p class="hero__actions">
 			<a class="button button--primary" href="/contact.html">Start a conversation {% icon "arrow-right" %}</a>
-			<a class="button button--secondary" href="/work.html">See my work</a>
+			<a class="button button--secondary" href="/about.html">More about me</a>
 		</p>
 	</div>
 	<div class="hero__image">
@@ -28,20 +28,22 @@ hasEmail: true
 	</div>
 </section>
 
-{#- The homepage uses the full 12-column grid, like the hero. Other pages keep the centred column for now. #}
-<section class="section section--spacious" aria-labelledby="about-heading">
-	<div class="section__inner section__inner--wide split">
-		<div class="split__heading">
-			<p class="eyebrow">How I got here</p>
-			<h2 class="section-title" id="about-heading">Designer, leader, maker</h2>
-			<p><a class="more-link" href="/about.html">More about me {% icon "arrow-right" %}</a></p>
+{#- Organisations Paul has designed for, from the earlier work page. Logos are inline SVG in one colour
+    (_includes/logos, listed in _data/clientLogos.json with a height for each, to balance their sizes).
+    Each item names the organisation for screen readers; the logo itself is hidden from them.
+    js/logo-bar.js shows a few at a time and flips them in turn, with a pause button; without it, all eight show. #}
+<section class="section logo-bar" aria-labelledby="clients-heading" data-logo-bar>
+	<div class="section__inner section__inner--wide">
+		<div class="logo-bar__head">
+			<h2 id="clients-heading">Organisations I’ve designed for</h2>
+			<button type="button" class="logo-bar__toggle" data-logo-toggle hidden><span class="visually-hidden" data-toggle-label>Pause logos</span>{% icon "pause", "logo-bar__pause" %}{% icon "play", "logo-bar__play" %}</button>
 		</div>
-		<div class="split__body">
-			<p>Over the years my work has ranged from brand, print and marketing to websites, products and services, and from user research to product strategy.</p>
-			<p>At <a href="https://www.totara.com/">Totara</a>, my work covered UX strategy, design systems, accessibility and the move to an AI-first design practice.</p>
-			<p>Before Totara, I spent more than ten years at <a href="https://www.silverstripe.com/">Silverstripe</a>, designing and building bespoke websites, leading UX for the open-source CMS and Silverstripe Cloud, and helping build the all-of-government Common Web Platform.</p>
-			<p>Outside work I have a family to entertain and wrangle, a retro bus we use as a family motorhome, and a garden to tend.</p>
-		</div>
+		<ul class="logo-bar__list" role="list">
+			{%- for logo in clientLogos %}
+			<li style="--logo-height: {{ logo.height }}px"><span class="visually-hidden">{{ logo.name }}</span>{% include "logos/" + logo.key + ".svg" %}</li>
+			{%- endfor %}
+		</ul>
+		<div class="logo-bar__slots" aria-hidden="true" data-logo-slots></div>
 	</div>
 </section>
 
@@ -96,3 +98,4 @@ hasEmail: true
 </section>
 
 <script src="/js/hero-motion.js"></script>
+<script src="/js/logo-bar.js"></script>
