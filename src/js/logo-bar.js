@@ -1,15 +1,13 @@
 // Logo bar: shows a few logos at a time (two on phones, three on tablets, four from 1024px) and
 // every few seconds flips each slot, left to right, to a logo not in view. The full list stays in
-// the page for screen readers. A pause button stops it; it also rests while off screen or in a
-// hidden tab. Under reduced motion, or without JavaScript, all the logos show at once.
+// the page for screen readers. The header's motion control (js/motion.js) pauses it; it also rests
+// while off screen or in a hidden tab. Under reduced motion, or without JavaScript, all the logos show at once.
 (() => {
 	const bar = document.querySelector('[data-logo-bar]');
 	if (!bar || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
 	const list = bar.querySelector('.logo-bar__list');
 	const slotsEl = bar.querySelector('[data-logo-slots]');
-	const toggle = bar.querySelector('[data-logo-toggle]');
-	const toggleLabel = toggle.querySelector('[data-toggle-label]');
 
 	const HOLD = 3000; // time each set of logos stays still
 	const STAGGER = 180; // delay between one slot flipping and the next
@@ -32,7 +30,7 @@
 	let queue = [];
 	let timer = 0;
 	let generation = 0;
-	let playing = true;
+	let playing = !document.documentElement.hasAttribute('data-motion-paused');
 	let onScreen = true;
 
 	function build() {
@@ -89,10 +87,8 @@
 		if (playing && onScreen && !document.hidden) timer = setTimeout(step, HOLD);
 	}
 
-	toggle.addEventListener('click', () => {
-		playing = !playing;
-		bar.classList.toggle('is-paused', !playing);
-		toggleLabel.textContent = playing ? 'Pause logos' : 'Play logos';
+	document.addEventListener('motionchange', (e) => {
+		playing = !e.detail.paused;
 		schedule();
 	});
 
@@ -106,6 +102,5 @@
 
 	list.classList.add('visually-hidden');
 	bar.classList.add('is-rotating');
-	toggle.hidden = false;
 	build();
 })();

@@ -51,6 +51,12 @@
 					{%- endfor %}
 				</ul>
 			</nav>
+			{#- Pauses and plays the page's animations (js/motion.js); hidden unless a page loads that script #}
+			<button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle hidden>
+				<span class="visually-hidden">Pause animations</span>
+				{% icon "pause" %}
+				{% icon "play" %}
+			</button>
 			<button class="theme-toggle" type="button" aria-pressed="false" hidden>
 				<span class="visually-hidden">Dark mode</span>
 				{% icon "moon" %}

@@ -14,6 +14,7 @@
 	--color-muted: #666666;
 	--color-focus: #202a24;
 	--color-highlight: #7c942e; /* olive green, 3.1:1 on the page colour */
+	--color-lines: #b4bf84; /* the hero's background lines: the highlight mixed 55% into the page colour, so they sit back */
 	--color-mark: color-mix(in srgb, var(--color-highlight) 30%, var(--color-page)); /* highlighter tint behind key words */
 	--color-strong: #000000;
 	--color-rule: color-mix(in srgb, var(--color-muted) 35%, var(--color-page)); /* light divider lines; follows dark mode through the two tokens */
@@ -91,6 +92,7 @@
 		--color-muted: #a5a69c;
 		--color-focus: #ebe5d9;
 		--color-highlight: #9fb54a;
+		--color-lines: #616f33;
 		--color-mark: color-mix(in srgb, #9fb54a 28%, #161a17);
 		--color-strong: #ffffff;
 		--color-series-1: #ebe5d9;
@@ -111,6 +113,7 @@
 		--color-muted: #a5a69c;
 		--color-focus: #ebe5d9;
 		--color-highlight: #9fb54a;
+		--color-lines: #616f33;
 		--color-mark: color-mix(in srgb, #9fb54a 28%, #161a17);
 		--color-strong: #ffffff;
 		--color-series-1: #ebe5d9;
@@ -560,6 +563,7 @@ main > .section:last-child {
 	background: color-mix(in srgb, var(--color-page) 85%, transparent);
 	-webkit-backdrop-filter: blur(16px);
 	backdrop-filter: blur(16px);
+	transition: background-color 0.3s ease, -webkit-backdrop-filter 0.3s ease, backdrop-filter 0.3s ease;
 	font-family: var(--font-sans);
 }
 
@@ -571,6 +575,20 @@ main > .section:last-child {
 	font-size: 0.889rem; /* 16px */
 	line-height: 1;
 	text-decoration: none;
+}
+
+/* Homepage: clear over the hero's background lines while at the top of the page; the tint and blur
+   come back as soon as the page scrolls (js/hero-lines.js adds and removes .is-clear) */
+.site-header.is-clear {
+	background-color: transparent;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.site-header {
+		transition: none;
+	}
 }
 
 /* The mark spans both lines: the name, and the role in small mono type under it */
@@ -681,7 +699,8 @@ main > .section:last-child {
 	gap: var(--space-m);
 }
 
-.theme-toggle {
+.theme-toggle,
+.motion-toggle {
 	display: inline-grid;
 	place-items: center;
 	width: 2.25rem;
@@ -695,20 +714,35 @@ main > .section:last-child {
 	cursor: pointer;
 }
 
-.theme-toggle[hidden] {
+.theme-toggle[hidden],
+.motion-toggle[hidden] {
 	display: none;
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.motion-toggle:hover {
 	color: var(--color-ink);
 }
 
-.theme-toggle:focus-visible {
+.theme-toggle:focus-visible,
+.motion-toggle:focus-visible {
 	outline: 2px solid var(--color-focus);
 	outline-offset: 2px;
 }
 
-.theme-toggle .icon {
+/* The motion control sits just before the theme toggle, without its pull to the edge */
+.motion-toggle {
+	margin: -0.5rem calc(-1 * var(--space-m) + 0.25rem) -0.5rem 0;
+}
+
+/* Pause shows while things move; play once paused */
+.motion-toggle[aria-pressed="true"] .icon--pause,
+.motion-toggle[aria-pressed="false"] .icon--play {
+	display: none;
+}
+
+.theme-toggle .icon,
+.motion-toggle .icon {
 	width: 1.1rem;
 	height: 1.1rem;
 }
@@ -746,10 +780,44 @@ main > .section:last-child {
 
 /* Hero: heading beside the portrait from tablet up, stacked above it on small screens */
 .hero {
+	--hero-edge: max(0px, (100vw - var(--page-max)) / 2); /* from the hero's edge to the window's, on wide screens */
+	position: relative;
+	isolation: isolate;
 	display: grid;
 	max-width: var(--page-max);
 	margin: var(--space-xl) auto 0;
 	padding-inline: var(--gutter);
+}
+
+/* Background lines (js/hero-lines.js): a canvas across the whole window, behind the text and the
+   portrait, reaching up under the sticky header (the script sets top) and fading out at the foot */
+.hero__lines {
+	position: absolute;
+	z-index: 0;
+	top: calc(-1 * (var(--space-xl) + var(--header-height)));
+	right: calc(-1 * var(--hero-edge));
+	bottom: 0;
+	left: calc(-1 * var(--hero-edge));
+	pointer-events: none;
+	mask-image: linear-gradient(to bottom, #000 75%, transparent);
+	animation: hero-lines-in 1.2s ease both;
+}
+
+.hero__lines canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	color: var(--color-lines); /* the script reads this, so the lines follow the theme */
+}
+
+@keyframes hero-lines-in {
+	from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hero__lines {
+		animation: none;
+	}
 }
 
 .hero__text {
@@ -857,7 +925,7 @@ main > .section:last-child {
    green mixed with the page colour, kept the same in dark mode. The head rises above the shape; the photo is cut off at
    the shape's lower edge (clip-path clips only the bottom, so the head and the bleed stay visible). */
 .hero__image {
-	--hero-bleed: calc(var(--gutter) + max(0px, (100vw - var(--page-max)) / 2));
+	--hero-bleed: calc(var(--gutter) + var(--hero-edge));
 	position: relative;
 	align-self: end;
 	display: flex;
@@ -947,7 +1015,7 @@ main > .section:last-child {
 
 .button--secondary {
 	border-color: var(--color-rule); /* a light outline; the text carries the button */
-	background: transparent;
+	background: var(--color-page); /* solid, so the hero's background lines do not show through */
 	color: var(--color-ink);
 }
 
@@ -972,26 +1040,34 @@ main > .section:last-child {
 }
 
 @media (min-width: 768px) {
+	/* The hero fills the first screen, starting under the sticky header, so nothing else shows until the
+	   page scrolls. Padding the height of the header above and below keeps the text clear of it while the
+	   text and the portrait sit centred in the window itself. */
 	.hero {
 		grid-template-columns: repeat(12, 1fr);
+		min-height: 100svh;
+		margin-top: calc(-1 * var(--header-height));
+		padding-block: var(--header-height);
 	}
 
 	.hero__text {
 		grid-column: 1 / span 7; /* column 8 is left empty, so the heading never sits on the photo */
 		grid-row: 1;
+		align-self: center;
 		margin-bottom: 0;
-		padding-top: 1.2rem;
+		padding-block: 1.2rem;
 	}
 
 	.hero__image {
 		grid-column: 8 / span 5;
 		grid-row: 1;
+		align-self: center; /* level with the hero text */
 	}
 }
 
 @media (min-width: 992px) {
 	.hero__text {
-		padding-top: var(--space-hero);
+		padding-block: var(--space-hero);
 	}
 }
 
@@ -1083,16 +1159,8 @@ main > .section:last-child {
 /* Logo bar under the homepage hero: organisations Paul has designed for, in one muted colour that
    follows the theme. Each logo has its own height (set in _data/clientLogos.json) so they look
    about the same size. They wrap onto more rows on smaller screens. */
-.logo-bar__head {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: var(--space-s);
+.logo-bar h2 {
 	margin-bottom: var(--space-m);
-}
-
-.logo-bar__head h2 {
-	margin: 0;
 }
 
 .logo-bar__list {
@@ -1172,44 +1240,6 @@ main > .section:last-child {
 .logo-bar__face.is-out {
 	opacity: 0;
 	transform: rotateX(90deg);
-}
-
-.logo-bar__toggle {
-	display: inline-grid;
-	flex: none;
-	place-items: center;
-	width: 32px;
-	height: 32px;
-	padding: 0;
-	border: 1px solid var(--color-rule);
-	border-radius: 50%;
-	background: transparent;
-	color: var(--color-muted);
-	cursor: pointer;
-	transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.logo-bar__toggle[hidden] {
-	display: none;
-}
-
-.logo-bar__toggle:hover {
-	background: var(--color-mark);
-	color: var(--color-ink);
-}
-
-.logo-bar__toggle .icon {
-	width: 14px;
-	height: 14px;
-}
-
-.logo-bar__play,
-.logo-bar.is-paused .logo-bar__pause {
-	display: none;
-}
-
-.logo-bar.is-paused .logo-bar__play {
-	display: inline-block;
 }
 
 @media (min-width: 768px) {
@@ -2291,6 +2321,7 @@ main > .section:last-child {
 	.site-footer,
 	.cta,
 	.skip-link,
+	.hero__lines,
 	.no-print {
 		display: none !important;
 	}

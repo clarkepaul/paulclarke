@@ -7,6 +7,8 @@ bodyClass: home
 hasEmail: true
 ---
 <section class="hero">
+	{#- Background lines across the whole hero, from Paul's Figma file (js/hero-lines.js); the header's motion control pauses them #}
+	<div class="hero__lines" data-hero-lines aria-hidden="true"><canvas></canvas></div>
 	<div class="hero__text">
 		<p class="label hero__status"><span class="status-dot" aria-hidden="true"></span><span>Open to a new role</span> <span><span class="hero__status-sep" aria-hidden="true">/</span> Aotearoa New Zealand</span></p>
 		{#- The heading reads "I shape brands & experiences", then after a pause swaps its words to "I build teams & systems that scale" (js/hero-motion.js), once.
@@ -31,13 +33,10 @@ hasEmail: true
 {#- Organisations Paul has designed for, from the earlier work page. Logos are inline SVG in one colour
     (_includes/logos, listed in _data/clientLogos.json with a height for each, to balance their sizes).
     Each item names the organisation for screen readers; the logo itself is hidden from them.
-    js/logo-bar.js shows a few at a time and flips them in turn, with a pause button; without it, all eight show. #}
+    js/logo-bar.js shows a few at a time and flips them in turn (the header's motion control pauses it); without it, all eight show. #}
 <section class="section logo-bar" aria-labelledby="clients-heading" data-logo-bar>
 	<div class="section__inner section__inner--wide">
-		<div class="logo-bar__head">
-			<h2 id="clients-heading">Organisations I’ve designed for</h2>
-			<button type="button" class="logo-bar__toggle" data-logo-toggle hidden><span class="visually-hidden" data-toggle-label>Pause logos</span>{% icon "pause", "logo-bar__pause" %}{% icon "play", "logo-bar__play" %}</button>
-		</div>
+		<h2 id="clients-heading">Organisations I’ve designed for</h2>
 		<ul class="logo-bar__list" role="list">
 			{%- for logo in clientLogos %}
 			<li style="--logo-height: {{ logo.height }}px"><span class="visually-hidden">{{ logo.name }}</span>{% include "logos/" + logo.key + ".svg" %}</li>
@@ -97,5 +96,7 @@ hasEmail: true
 	</div>
 </section>
 
+<script src="/js/motion.js"></script>
 <script src="/js/hero-motion.js"></script>
+<script src="/js/hero-lines.js"></script>
 <script src="/js/logo-bar.js"></script>
