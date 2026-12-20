@@ -2303,6 +2303,166 @@ main > .section:last-child {
 /* Print
    The Résumé page prints as a one-page CV; other pages print without navigation.
    -------------------------------------------------------------------------- */
+/* Labs: Drift (js/drift.js). A stage the height of the window under the header, with the ribbon on a
+   canvas, the title in the top left and the controls in a bar along the bottom. */
+.drift {
+	position: relative;
+	height: calc(100svh - var(--header-height));
+	min-height: 32rem;
+	overflow: hidden;
+}
+
+.drift__canvas {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	color: var(--color-lines); /* the script reads this, so the lines follow the theme */
+	touch-action: pan-y;
+}
+
+.drift__title {
+	position: relative;
+	max-width: 26rem;
+	padding: var(--space-l) var(--gutter) 0;
+	pointer-events: none; /* the pointer still reaches the lines underneath */
+}
+
+.drift__title a {
+	pointer-events: auto;
+}
+
+.drift__title h1 {
+	margin: 0 0 var(--space-xs);
+}
+
+.drift__title p:not(.eyebrow) {
+	margin: 0;
+	color: var(--color-muted);
+	font-size: var(--text-small);
+	line-height: var(--leading-compact);
+}
+
+.drift__controls {
+	position: absolute;
+	right: var(--gutter);
+	bottom: var(--space-m);
+	left: var(--gutter);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-xs) var(--space-m);
+	padding: var(--space-xs) var(--space-s);
+	border: 1px solid var(--color-rule);
+	border-radius: 12px;
+	background: color-mix(in srgb, var(--color-page) 85%, transparent);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	font-size: var(--text-small);
+}
+
+.drift__buttons,
+.drift__sliders {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-xs) var(--space-s);
+}
+
+.drift__button {
+	min-height: 44px;
+	padding: 0 1rem;
+	border: 1px solid var(--color-rule);
+	border-radius: 999px;
+	background: var(--color-page);
+	color: var(--color-ink);
+	font: inherit;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.drift__button:hover {
+	background: var(--color-mark);
+}
+
+.drift__check {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 44px;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.drift__check input,
+.drift__slider input {
+	accent-color: var(--color-highlight);
+}
+
+.drift__check input {
+	width: 1.1rem;
+	height: 1.1rem;
+	margin: 0;
+}
+
+.drift__slider {
+	display: grid;
+	gap: 2px;
+	min-width: 7.5rem;
+	color: var(--color-muted);
+	font-size: var(--text-xsmall);
+	line-height: 1.2;
+}
+
+.drift__slider span {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.drift__slider output {
+	color: var(--color-ink);
+	font-variant-numeric: tabular-nums;
+}
+
+.drift__slider input {
+	width: 100%;
+	margin: 0;
+}
+
+.drift__note {
+	position: absolute;
+	bottom: var(--space-m);
+	left: var(--gutter);
+	color: var(--color-muted);
+}
+
+/* Following the pointer needs a mouse or trackpad, so touch screens leave it out */
+@media (hover: none) {
+	.drift__check {
+		display: none;
+	}
+}
+
+/* Without JavaScript there is nothing for the controls to work */
+.drift:not(.is-ready) .drift__controls {
+	display: none;
+}
+
+@media (max-width: 767px) {
+	.drift__sliders {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		width: 100%;
+	}
+
+	.drift__slider {
+		min-width: 0;
+	}
+}
+
 @media print {
 	@page {
 		size: A4;
@@ -2322,6 +2482,7 @@ main > .section:last-child {
 	.cta,
 	.skip-link,
 	.hero__lines,
+	.drift__controls,
 	.no-print {
 		display: none !important;
 	}
