@@ -1091,6 +1091,17 @@ main > .section:last-child {
 /* Logo bar under the homepage hero: organisations Paul has designed for, in one muted colour that
    follows the theme. Each logo has its own height (set in _data/clientLogos.json) so they look
    about the same size. They wrap onto more rows on smaller screens. */
+/* Extra room below, so the logos read as their own strip rather than a lead-in to the focus areas */
+.logo-bar {
+	padding-bottom: var(--space-l);
+}
+
+@media (min-width: 768px) {
+	.logo-bar {
+		padding-bottom: var(--space-xl);
+	}
+}
+
 .logo-bar h2 {
 	margin-bottom: var(--space-m);
 }
