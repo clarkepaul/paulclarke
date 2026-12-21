@@ -1,6 +1,6 @@
 ---
 order: 7
-focus: [brand, experience]
+focus: [brand, design, experience]
 permalink: /earlier-work.html
 heading: Earlier work in brand, print and public sector websites
 title: Earlier work — Paul Clarke

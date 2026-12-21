@@ -404,6 +404,16 @@ main > .section:last-child {
 	margin: 0 !important;
 }
 
+/* A centred eyebrow and section title, as above the homepage focus areas */
+.section-head--centre {
+	margin-bottom: var(--space-l);
+	text-align: center;
+}
+
+.section-head--centre .section-title {
+	margin-top: 0;
+}
+
 /* With an eyebrow label above, the title row sits close under it */
 .eyebrow + .section-head--title {
 	margin-top: 0;
@@ -1452,16 +1462,23 @@ main > .section:last-child {
 	line-height: 1.45;
 }
 
-/* Homepage focus area tiles: two by two from tablet up; the whole tile is the link */
+/* Homepage focus area tiles: open, with a light rule above each, two across on tablets and three from 1024px; the whole tile is the link */
 .focus-tiles {
 	display: grid;
-	gap: var(--space-s);
+	gap: 0 var(--space-s);
 	margin-bottom: var(--space-m);
 }
 
 @media (min-width: 768px) {
 	.focus-tiles {
 		grid-template-columns: repeat(2, 1fr);
+		row-gap: var(--space-s);
+	}
+}
+
+@media (min-width: 1024px) {
+	.focus-tiles {
+		grid-template-columns: repeat(3, 1fr);
 	}
 }
 
@@ -1469,51 +1486,34 @@ main > .section:last-child {
 	position: relative;
 	display: flex;
 	flex-direction: column;
-	padding: var(--space-m);
-	border: 1px solid transparent;
-	border-radius: var(--radius);
-	background: var(--color-surface);
-	transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-@media (min-width: 768px) {
-	.focus-tile {
-		padding: var(--space-l);
-	}
-}
-
-.focus-tile:hover {
-	border-color: var(--color-highlight);
-	transform: translateY(-3px);
+	padding: var(--space-m) 0;
+	border-top: 1px solid var(--color-rule);
 }
 
 .focus-tile:focus-within {
 	outline: 2px solid var(--color-focus);
-	outline-offset: 2px;
+	outline-offset: 4px;
 }
 
 .focus-tile__icon {
 	display: inline-flex;
 	align-items: center;
-	justify-content: center;
-	width: 2.75rem;
-	height: 2.75rem;
-	margin-bottom: var(--space-s);
-	border-radius: 50%;
-	background: var(--color-mark);
+	height: 3rem;
+	margin-bottom: var(--space-2xs);
 	color: var(--color-ink);
 }
 
 .focus-tile__icon .icon {
-	width: 1.4rem;
-	height: 1.4rem;
+	width: 1.5rem;
+	height: 1.5rem;
 	vertical-align: 0;
 }
 
 .focus-tile__title {
 	margin: 0 0 var(--space-xs);
 	font-family: var(--font-display);
-	font-weight: var(--weight-heading);
+	font-size: 1.4rem;
+	font-weight: 600;
 	letter-spacing: var(--tracking-heading);
 }
 
@@ -1531,11 +1531,10 @@ main > .section:last-child {
 	content: "";
 	position: absolute;
 	inset: 0;
-	border-radius: var(--radius);
 }
 
 .focus-tile__more {
-	margin: auto 0 0;
+	margin: 0;
 	padding-top: var(--space-xs);
 	font-size: var(--text-small);
 	font-weight: 500;
@@ -1554,12 +1553,10 @@ main > .section:last-child {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.focus-tile,
 	.focus-tile__more .icon {
 		transition: none;
 	}
 
-	.focus-tile:hover,
 	.focus-tile:hover .focus-tile__more .icon {
 		transform: none;
 	}
