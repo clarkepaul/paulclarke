@@ -62,21 +62,36 @@ hasEmail: true
 
 <section class="section section--space-above" aria-labelledby="what-people-say">
 	<div class="section__inner section__inner--wide">
-		<p class="eyebrow">What people say on LinkedIn</p>
-		<h2 class="section-title" id="what-people-say">From people I’ve led and worked alongside</h2>
-		<ul class="quotes" role="list">
-			{%- for item in testimonials %}
-			<li>
-				<figure class="quote">
-					<span class="quote__mark" aria-hidden="true">“</span>
-					<blockquote>
-						<p>{{ item.quote }}</p>
-					</blockquote>
-					<figcaption><strong>{{ item.name }}</strong><span class="quote__role">{{ item.role }}<br>{{ item.org }}</span></figcaption>
-				</figure>
-			</li>
-			{%- endfor %}
-		</ul>
+		<div class="section-head--centre">
+			<p class="eyebrow">Testimonials</p>
+			<h2 class="section-title" id="what-people-say">What people say</h2>
+		</div>
+		{#- LinkedIn recommendations. js/quotes.js shows one at a time, starting at random, with previous and next
+		    buttons and no autoplay; without JavaScript they all show. #}
+		<div class="carousel" data-carousel>
+			<button class="carousel__button carousel__button--prev" type="button" data-carousel-prev hidden>
+				<span class="visually-hidden">Previous quote</span>
+				{% icon "chevron-left" %}
+			</button>
+			<ul class="quotes" role="list">
+				{%- for item in testimonials %}
+				<li class="quotes__item" data-slide>
+					<figure class="quote">
+						<span class="quote__mark" aria-hidden="true">“</span>
+						<blockquote>
+							<p>{{ item.quote }}</p>
+						</blockquote>
+						<figcaption><strong>{{ item.name }}</strong><span class="quote__role">{{ item.role }}, {{ item.org }}</span></figcaption>
+					</figure>
+				</li>
+				{%- endfor %}
+			</ul>
+			<button class="carousel__button carousel__button--next" type="button" data-carousel-next hidden>
+				<span class="visually-hidden">Next quote</span>
+				{% icon "chevron-right" %}
+			</button>
+			<p class="visually-hidden" aria-live="polite" data-carousel-status></p>
+		</div>
 	</div>
 </section>
 
@@ -94,3 +109,4 @@ hasEmail: true
 <script src="/js/hero-motion.js"></script>
 <script src="/js/hero-lines.js"></script>
 <script src="/js/logo-bar.js"></script>
+<script src="/js/quotes.js"></script>
