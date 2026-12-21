@@ -3,7 +3,7 @@
 		"key": "brand",
 		"label": "Brand",
 		"icon": "palette",
-		"text": "Identity, print and marketing, from brand creation and publication design to the Silverstripe Cloud rebrand."
+		"text": "Identity, print and marketing, from creating a brand to rebranding a family of products."
 	},
 	{
 		"key": "experience",
@@ -12,15 +12,27 @@
 		"text": "End-to-end journeys shaped with the people who use them, including Inspire, a new default experience for Totara's learning platform."
 	},
 	{
-		"key": "strategy",
-		"label": "Strategy",
-		"icon": "signpost",
-		"text": "Turning what customers say into where to invest, with a product health model and a research directory the roadmap draws on."
+		"key": "design",
+		"label": "Design",
+		"icon": "pen-tool",
+		"text": "Visual and interface design that connects with an audience and sharpens the message, true to the brand and distinct from competitors."
 	},
 	{
 		"key": "systems",
 		"label": "Systems",
 		"icon": "layers",
-		"text": "Design systems, design tokens and AI-assisted tooling that let a small team support an enterprise platform."
+		"text": "Design systems, tokens and AI-assisted tooling that let a small team support an enterprise platform, and theme libraries for public sector websites."
+	},
+	{
+		"key": "strategy",
+		"label": "Strategy",
+		"icon": "signpost",
+		"text": "Turning insight into where to invest: a clear vision, worked through with product, engineering and stakeholders when priorities compete."
+	},
+	{
+		"key": "leadership",
+		"label": "Leadership",
+		"icon": "sun",
+		"text": "Shaping teams and ways of working that deliver, with candid feedback, quick experiments and room to adapt."
 	}
 ]

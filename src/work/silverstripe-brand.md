@@ -1,6 +1,6 @@
 ---
 order: 1.5
-focus: [brand, experience]
+focus: [brand, design]
 permalink: /case-study-silverstripe-brand.html
 heading: Evolving the Silverstripe brand into a family of product brands
 title: Evolving the Silverstripe brand into a family of product brands — Paul Clarke
