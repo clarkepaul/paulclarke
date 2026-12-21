@@ -11,14 +11,9 @@ hasEmail: true
 	<div class="hero__lines" data-hero-lines aria-hidden="true"><canvas></canvas></div>
 	<div class="hero__text">
 		<p class="label hero__status"><span class="status-dot" aria-hidden="true"></span><span>Open to a new role</span> <span><span class="hero__status-sep" aria-hidden="true">/</span> Aotearoa New Zealand</span></p>
-		{#- The heading reads "I shape brands & experiences", then after a pause swaps its words to "I build teams & systems that scale" (js/hero-motion.js), once.
-		    Screen readers get the whole sentence; under reduced motion it shows whole, without the swap. #}
-		<h1 class="hero__heading">
-			<span class="visually-hidden">I shape brands and experiences, and build teams and systems that scale</span>
-			<span class="hero__swap" aria-hidden="true">I <span class="hero__slot"><span>shape</span><span>build</span></span> <span class="hero__slot"><span><em class="hero__mark">brands</em></span><span><em class="hero__mark">teams</em></span></span><br>&amp; <span class="hero__slot"><span><em class="hero__mark">experiences</em></span><span><em class="hero__mark">systems</em></span></span><span class="hero__slot hero__slot--grow"><span>&#8203;</span><span>&nbsp;that <em class="hero__mark">scale</em></span></span></span>
-			<span class="hero__whole" aria-hidden="true">I shape <em class="hero__mark">brands</em> &amp; <em class="hero__mark">experiences</em>, and build <em class="hero__mark">teams</em> &amp; <em class="hero__mark">systems</em> that <em class="hero__mark">scale</em></span>
-		</h1>
-		<p class="hero__intro">Multidisciplinary design leader blending strategy and creativity. Most recently, I led design for Totara’s learning platform. Open to my next opportunity&nbsp;– let’s connect.</p>
+		{#- Highlighter marks and Fraunces italic on the key nouns (.hero__mark), on trial #}
+		<h1 class="hero__heading">Multidisciplinary design leader turning strategy into standout <em class="hero__mark">brands</em> and <em class="hero__mark">experiences</em></h1>
+		<p class="hero__intro">I turn information into understanding. I build teams and systems that scale.</p>
 		<p class="hero__actions">
 			<a class="button button--primary" href="/contact.html">Start a conversation {% icon "arrow-right" %}</a>
 			<a class="button button--secondary" href="/about.html">More about me</a>

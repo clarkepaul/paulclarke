@@ -827,71 +827,6 @@ main > .section:last-child {
 }
 
 
-/* Hero heading word swap: each slot stacks two words in one grid cell, so it is as wide as the longer
-   word and the heading never changes size. js/hero-motion.js adds .is-swapped once, after a pause: the
-   first words slide up and out of view while the second rise into place, one slot after another. The
-   clip-path hides the words above and below the line but leaves room for italics and the highlighter. */
-.hero__slot {
-	display: inline-grid;
-	width: var(--slot-from, auto); /* the script sets each word's width, so a slot can ease from one to the other */
-	clip-path: inset(-0.05em -0.3em -0.12em -0.3em);
-	transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* "that scale" only joins the second version, so its slot starts with no width rather than holding
-   the space, which on phones would push the first version onto a third line */
-.hero__slot--grow {
-	width: var(--slot-from, 0px);
-}
-
-.is-swapped .hero__slot {
-	width: var(--slot-to, auto);
-}
-
-.hero__slot > span {
-	grid-area: 1 / 1;
-	justify-self: start;
-	white-space: nowrap;
-	transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
-}
-
-.hero__slot > span + span,
-.is-swapped .hero__slot > span:first-child {
-	opacity: 0;
-	transform: translateY(110%);
-}
-
-.is-swapped .hero__slot > span:first-child {
-	transform: translateY(-110%);
-}
-
-.is-swapped .hero__slot > span + span {
-	opacity: 1;
-	transform: none;
-}
-
-.hero__slot:nth-child(2),
-.hero__slot:nth-child(2) > span { transition-delay: 0.08s; }
-.hero__slot:nth-child(4),
-.hero__slot:nth-child(4) > span { transition-delay: 0.16s; }
-.hero__slot:nth-child(5),
-.hero__slot:nth-child(5) > span { transition-delay: 0.24s; }
-
-/* The whole sentence, shown instead of the swap under reduced motion */
-.hero__whole {
-	display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.hero__swap {
-		display: none;
-	}
-
-	.hero__whole {
-		display: inline;
-	}
-}
-
 /* Key words in the hero: a highlighter stroke behind the lower part of the word, in a tint of the
    highlight colour. Upright and the same colour as the heading, so it does not read as a link. */
 .hero__mark {
@@ -976,6 +911,7 @@ main > .section:last-child {
 /* Short introduction under the hero heading, in body text */
 .hero__intro {
 	max-width: 34rem;
+	text-wrap: pretty; /* no single word left on the last line */
 	margin: var(--space-m) 0 0;
 }
 
