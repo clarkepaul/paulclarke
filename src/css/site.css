@@ -598,22 +598,8 @@ main > .section:last-child {
 	fill: currentColor;
 }
 
-.site-header__text {
-	display: flex;
-	flex-direction: column;
-	gap: 0.2em;
-}
-
 .site-header__title {
 	font-weight: 500;
-}
-
-.site-header__role {
-	color: var(--color-muted);
-	font-family: var(--font-mono);
-	font-size: var(--text-label);
-	letter-spacing: var(--tracking-label);
-	text-transform: uppercase;
 }
 
 .site-header__name:hover .site-header__title {
