@@ -16,8 +16,8 @@
 	// Geometry from the Figma frame (1096 by 664): lines 11.53 apart, and every curve's centre line
 	// about 117 from its centre, so the inner line never turns tighter than 77.
 	const FRAME_W = 1096, FRAME_H = 664;
-	const GAP = 11.53, LINES = 8, R = 117.2, R_WIDE = 128.7;
-	const TAIL = 1900; // how much of the ribbon shows at once
+	const GAP = 10, LINES = 8, R = 117.2, R_WIDE = 128.7;
+	const TAIL = 1200; // how much of the ribbon shows at once
 	const RATE = 2; // twice the speed of the first trial
 	const SPEED = 95 * RATE; // frame units a second
 	const RIGHT_BIAS = 0.5; // 0 is even; 0.5 makes paths ending at the right edge three times as likely as at the left
@@ -143,7 +143,10 @@
 		const dpr = Math.min(window.devicePixelRatio || 1, 2);
 		const W = wrap.clientWidth, H = wrap.clientHeight;
 		cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-		const k = Math.max(W / FRAME_W, H / FRAME_H) * 0.92;
+		// Scale the Figma frame to cover the window (not the whole hero, which runs far below it on
+		// phones), then shrink it on narrower screens so the turns stay tight: about 0.55 on a phone
+		const fit = Math.max(W / FRAME_W, Math.min(H, window.innerHeight) / FRAME_H) * 0.92;
+		const k = fit * Math.min(1, Math.max(0.55, W / 1100));
 		const ox = (W - FRAME_W * k) / 2, oy = (H - FRAME_H * k) / 2;
 		const pad = 60 / k;
 		const box = { x0: -ox / k - pad, x1: (W - ox) / k + pad, y0: -oy / k - pad, y1: (H - oy) / k + pad };
