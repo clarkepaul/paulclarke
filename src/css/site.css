@@ -686,7 +686,8 @@ main > .section:last-child {
 }
 
 .theme-toggle,
-.motion-toggle {
+.motion-toggle,
+.menu-toggle {
 	display: inline-grid;
 	place-items: center;
 	width: 2.25rem;
@@ -701,17 +702,20 @@ main > .section:last-child {
 }
 
 .theme-toggle[hidden],
-.motion-toggle[hidden] {
+.motion-toggle[hidden],
+.menu-toggle[hidden] {
 	display: none;
 }
 
 .theme-toggle:hover,
-.motion-toggle:hover {
+.motion-toggle:hover,
+.menu-toggle:hover {
 	color: var(--color-ink);
 }
 
 .theme-toggle:focus-visible,
-.motion-toggle:focus-visible {
+.motion-toggle:focus-visible,
+.menu-toggle:focus-visible {
 	outline: 2px solid var(--color-focus);
 	outline-offset: 2px;
 }
@@ -728,7 +732,8 @@ main > .section:last-child {
 }
 
 .theme-toggle .icon,
-.motion-toggle .icon {
+.motion-toggle .icon,
+.menu-toggle .icon {
 	width: 1.1rem;
 	height: 1.1rem;
 }
@@ -737,6 +742,84 @@ main > .section:last-child {
 .theme-toggle[aria-pressed="true"] .icon--moon,
 .theme-toggle[aria-pressed="false"] .icon--sun {
 	display: none;
+}
+
+/* Phone menu (js/menu.js). Below 768px the script hides the links behind a menu button, which sits after
+   the pause and theme buttons. Opening it lays the links over the whole window under the header, in large
+   serif type. The header turns solid while it is open: its blur would otherwise trap the fixed overlay
+   inside the header's own box. Without JavaScript the links stay in the header and wrap. */
+.menu-toggle {
+	margin-left: calc(0.75rem - var(--space-m)); /* as close to the theme button as the pause button is */
+}
+
+@media (min-width: 768px) {
+	.menu-toggle {
+		display: none;
+	}
+}
+
+.menu-toggle[aria-expanded="false"] .icon--x,
+.menu-toggle[aria-expanded="true"] .icon--menu {
+	display: none;
+}
+
+@media (max-width: 767px) {
+	.has-menu {
+		flex-wrap: nowrap;
+	}
+
+	.has-menu .site-nav {
+		display: none;
+	}
+
+	.has-menu.is-open {
+		background: var(--color-page);
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
+
+	.has-menu.is-open .site-nav {
+		position: fixed;
+		inset: var(--menu-top, var(--header-height)) 0 0;
+		display: block;
+		overflow-y: auto;
+		padding: var(--space-l) var(--gutter);
+		background: var(--color-page);
+		animation: menu-in 0.25s ease both;
+	}
+
+	.has-menu.is-open .site-nav ul {
+		flex-direction: column;
+		gap: var(--space-m);
+	}
+
+	.has-menu.is-open .site-nav a {
+		font-family: var(--font-display);
+		font-size: 2rem; /* 36px */
+		font-weight: var(--weight-heading);
+		letter-spacing: var(--tracking-heading);
+		color: var(--color-ink);
+	}
+
+	.has-menu.is-open .site-nav a::before {
+		bottom: -0.1em;
+		height: 0.08em;
+	}
+}
+
+/* No page scrolling behind the open menu */
+.menu-open {
+	overflow: hidden;
+}
+
+@keyframes menu-in {
+	from { opacity: 0; transform: translateY(-0.5rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.has-menu.is-open .site-nav {
+		animation: none;
+	}
 }
 
 /* Mono label: section titles, dates, breadcrumbs */
