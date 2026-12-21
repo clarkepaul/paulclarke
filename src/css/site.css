@@ -389,6 +389,17 @@ main > .section:last-child {
 	}
 }
 
+/* Cards straight under a page header, as on the Labs page, need room to read as content rather than part of the header */
+.page-head + .cards {
+	margin-top: var(--space-l);
+}
+
+@media (min-width: 768px) {
+	.page-head + .cards {
+		margin-top: var(--space-xl);
+	}
+}
+
 /* A section heading with a link on the right, on the same line */
 .section-head {
 	display: flex;
