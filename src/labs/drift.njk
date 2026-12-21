@@ -1,0 +1,34 @@
+---
+layout: layouts/base.njk
+permalink: /labs/drift.html
+title: Drift — Paul Clarke
+description: A Labs experiment. A ribbon of parallel lines grows across the screen and follows the pointer.
+bodyClass: drift-page
+---
+{#- Drift: a full-window stage under the header, the ribbon on a canvas (js/drift.js) and its controls
+    along the bottom. Without JavaScript the stage shows only the title and a note. #}
+<section class="drift" data-drift aria-labelledby="drift-heading">
+	<canvas class="drift__canvas" aria-label="Thin parallel lines growing across the screen in loops and curves" role="img"></canvas>
+	<div class="drift__title">
+		<p class="eyebrow"><a href="/labs.html">Labs</a></p>
+		<h1 id="drift-heading">Drift</h1>
+		<p>Parallel lines that grow in the turns of a shape I drew in Figma. Move the pointer over them and they follow.</p>
+	</div>
+	<form class="drift__controls" aria-label="Drift controls" onsubmit="return false">
+		<div class="drift__buttons">
+			<button type="button" class="drift__button" data-control="play">Pause</button>
+			<button type="button" class="drift__button" data-control="restart">Restart</button>
+			<label class="drift__check"><input type="checkbox" data-control="follow"> Follow pointer</label>
+		</div>
+		<div class="drift__sliders">
+			<label class="drift__slider"><span>Speed <output data-value="speed"></output></span><input type="range" data-control="speed" min="0.25" max="4" step="0.25"></label>
+			<label class="drift__slider"><span>Lines <output data-value="lines"></output></span><input type="range" data-control="lines" min="2" max="16" step="1"></label>
+			<label class="drift__slider"><span>Spacing <output data-value="gap"></output></span><input type="range" data-control="gap" min="4" max="24" step="0.5"></label>
+			<label class="drift__slider"><span>Turns <output data-value="turn"></output></span><input type="range" data-control="turn" min="0.5" max="2" step="0.1"></label>
+			<label class="drift__slider"><span>Trail <output data-value="trail"></output></span><input type="range" data-control="trail" min="600" max="4000" step="100"></label>
+		</div>
+	</form>
+	<noscript><p class="drift__note">Drift needs JavaScript to run.</p></noscript>
+</section>
+
+<script src="/js/drift.js"></script>

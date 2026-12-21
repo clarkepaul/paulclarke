@@ -42,7 +42,7 @@
 	<a class="skip-link" href="#main">Skip to content</a>
 
 	<header class="site-header">
-		<a class="site-header__name" href="/">{% include "partials/mark.njk" %}<span class="site-header__text"><span class="site-header__title">{{ site.name }}</span> <span class="site-header__role">Head of Design</span></span></a>
+		<a class="site-header__name" href="/">{% include "partials/mark.njk" %}<span class="site-header__title">{{ site.name }}</span></a>
 		<div class="site-header__end">
 			<nav class="site-nav" aria-label="Main">
 				<ul>
@@ -51,6 +51,12 @@
 					{%- endfor %}
 				</ul>
 			</nav>
+			{#- Pauses and plays the page's animations (js/motion.js); hidden unless a page loads that script #}
+			<button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle hidden>
+				<span class="visually-hidden">Pause animations</span>
+				{% icon "pause" %}
+				{% icon "play" %}
+			</button>
 			<button class="theme-toggle" type="button" aria-pressed="false" hidden>
 				<span class="visually-hidden">Dark mode</span>
 				{% icon "moon" %}
@@ -68,6 +74,7 @@
 			<p class="site-footer__copy">© {{ site.name }} {{ year }}</p>
 			<ul class="site-footer__links" role="list" aria-label="Writing and elsewhere">
 				<li><a href="/blog.html">Writing</a></li>
+				<li><a href="/labs.html">Labs</a></li>
 				{%- for item in social %}
 				<li><a href="{{ item.url }}">{{ item.label }}</a></li>
 				{%- endfor %}
